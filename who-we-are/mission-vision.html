@@ -1,0 +1,573 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Our Mission & Vision | Denver Rescue Mission</title><meta name="description" content="Through the power of Christ, working to bring an end to homelessness in Metro Denver and Northern Colorado, one life at a time."><style data-merged-from="assets/site-overrides.css">
+:root{--drm-navy:#202945;--drm-water:#62b1bd;--drm-burgundy:#862633;--drm-placeholder:#666666;--drm-white:#ffffff}
+/* Shared prototype refinements. Link from HTML after any page-specific styles. */
+a.btn[href],button.btn,.button-primary{transition:background-color .2s ease,color .2s ease}
+button[style*="#62b1bd"],a[style*="#62b1bd"]{color:#fff}
+img[src*="placehold.co"]{background:#666666;object-fit:cover}
+
+/* DRM Rebrand 1.1 — brand color foundation (applies where linked after page styles) */
+:root{
+ --drm-red:#862633;
+ --drm-blueberry:#202945;--drm-blueberry-medium:#535A6D;--drm-blueberry-light:#A5A5B1;
+ --drm-water:#62B1BD;--drm-water-medium:#94C5CC;--drm-water-light:#CCE1E4;
+ --drm-banana:#FFC845;--drm-banana-medium:#F8D378;--drm-banana-light:#FCE9C1;
+ --drm-oatmeal:#D7D2CB;--drm-oatmeal-medium:#E3DFDA;--drm-oatmeal-light:#F3F1EF;
+ --drm-pumpkin:#F68A32;--drm-pumpkin-medium:#FEAF6C;--drm-pumpkin-light:#FFDCBE;
+ --drm-bell-pepper:#648C1C;--drm-bell-pepper-medium:#92AC63;--drm-bell-pepper-light:#CFDAB8;
+ --drm-apple:#D8292F;--drm-apple-medium:#ED7567;--drm-apple-light:#FDC4BB;
+ --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:#fff;
+}
+/* Blueberry-led strategy cards; no multicolored category coding. */
+.strategy-tab,.strategy-card,.strategy-tile{--strategy-color:var(--drm-blueberry)}
+.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:white}
+/* Consistent high-contrast CTA behavior, respecting existing visual variants. */
+a.btn:not(.outline):not(.light):not(.white),button.btn:not(.outline):not(.light):not(.white){
+ background:var(--drm-water);border-color:var(--drm-water);color:white;
+}
+a.btn:not(.outline):not(.light):not(.white):hover,button.btn:not(.outline):not(.light):not(.white):hover{
+ background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:white;
+}
+a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
+
+/* v1.1 visual hierarchy: keep Blueberry predominant, add warm neutrals and selective Banana. */
+:root{--paper:var(--drm-oatmeal-light);--cream:var(--drm-oatmeal-light);--fog:var(--drm-oatmeal-light);--gray:var(--drm-oatmeal-light);--yellow:var(--drm-banana);--gold:var(--drm-banana)}
+/* A bright accent on dark fields; yellow always uses Blueberry text. */
+.section.navy .eyebrow,.continuum .eyebrow,.hero .eyebrow,.band .eyebrow,
+.story .eyebrow,.final .eyebrow,.bridge .eyebrow{color:var(--drm-banana)}
+/* Give the homepage a softer, warmer rhythm without replacing the hero. */
+.section.fog,.intro,.chapter.tinted,.faq,.programs:not(.story){background-color:var(--drm-oatmeal-light)}
+/* Unify core strategies in Blueberry, including selected cards. */
+.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:white}
+.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:white}
+.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:white}
+.strategy-tab:hover{background:var(--drm-blueberry-medium);color:white}
+/* White text on dark feature blocks, Blueberry text on yellow. */
+.band[style*="background"] .eyebrow{color:inherit}
+.drm-banana-highlight{background:var(--drm-banana);color:var(--drm-blueberry)}
+.drm-banana-highlight :is(h1,h2,h3,p,span){color:var(--drm-blueberry)}
+/* Restrict strong DRM Red to intentionally chosen components rather than strategy coding. */
+.program-card:nth-child(2n),.program-card,.action-card{border-top-color:var(--drm-water)}
+/* Accessible keyboard indication, motion reduced for people who request it. */
+:where(a,button,summary):focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
+
+/* Shared heading system for the DRM redesign (December 2026).
+   One editorial scale across pages. WordPress/Kadence implementation reference:
+   Hero / H1 72px max; Section / H2 52px max; Subsection / H3 30px max;
+   Detail / H4 24px max. Use semantic elements rather than size-only headings.
+   Specificity below intentionally beats legacy inline page stylesheet rules. */
+:root{
+  --drm-body-size:20px;
+  --drm-h1-size:clamp(42px,5.4vw,72px);
+  --drm-h2-size:clamp(32px,4vw,52px);
+  --drm-h3-size:clamp(24px,2.5vw,30px);
+  --drm-h4-size:clamp(20px,2vw,24px);
+  --drm-heading-leading:1.1;
+  --drm-heading-tracking:-.04em;
+}
+body :is(main,section,article) p:not(.note):not(.prototype-label):not(.eyebrow):not(.tag):not(.chip):not(.drm-vision-copy){
+  font-size:var(--drm-body-size);
+  line-height:1.6;
+}
+body h1,body .hero h1,body .mv-hero h1{
+  font-size:var(--drm-h1-size)!important;
+  line-height:1.06!important;
+  letter-spacing:var(--drm-heading-tracking);
+}
+body h2,
+body .section h2,
+body .band h2,
+body .drm-involved-header h2,
+body .drm-stories-carousel__top h2,
+body #strategy-stories-concept .ss-heading h2,
+body #strategies-fullwidth-v2 .fw-heading h2,
+body .mv-section h2{
+  font-size:var(--drm-h2-size)!important;
+  line-height:var(--drm-heading-leading)!important;
+  letter-spacing:var(--drm-heading-tracking);
+}
+body h3,
+body .section h3,
+body .mv-principle h3{
+  font-size:var(--drm-h3-size)!important;
+  line-height:1.18!important;
+  letter-spacing:-.03em;
+}
+body h4{font-size:var(--drm-h4-size)!important;line-height:1.2!important;letter-spacing:-.025em}
+/* Intentional component roles: smaller text in dense cards and forms. */
+body .subscription-section h2,
+body .subscribe h2,
+body .subgrid h2{
+  font-size:clamp(30px,3.2vw,42px)!important;
+  line-height:1.14!important;
+}
+body .drm-portrait-card h3,
+body .drm-involved-body h3,
+body .program-card h3,
+body #strategy-stories-concept .ss-card h3{
+  font-size:clamp(22px,2vw,28px)!important;
+  line-height:1.17!important;
+}
+body #strategy-stories-concept .ss-feature h3,
+body #strategies-fullwidth-v2 .fw-panel h3,
+body .strategy-copy h3{
+  font-size:clamp(28px,3vw,38px)!important;
+  line-height:1.14!important;
+}
+/* The homepage vision is a distinct display statement, not a section heading. */
+body :is(.vision,.vision-statement) :is(h1,h2,h3,p){
+  font-size:clamp(23px,2.6vw,30px)!important;
+}
+@media(max-width:640px){
+  body :is(main,section,article) p:not(.note):not(.prototype-label):not(.eyebrow):not(.tag):not(.chip){line-height:1.55}
+}
+
+/* Readable pre-heading labels across all prototypes (formerly ~11–13px). */
+body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-size:clamp(15px,1.25vw,17px) !important;line-height:1.45;letter-spacing:.11em;}
+
+/* Homepage vision: independent editable font size, rather than inherited body text. */
+.drm-vision-statement .drm-vision-copy{font-size:2.5em!important;line-height:1.38;}
+/* Site-wide normal-weight button labels; leave navigation links and body links alone. */
+:is(a,button,input[type="submit"],input[type="button"]).btn,
+:is(a,button).button,
+:is(a,button).button-primary,
+:is(a,button).cta-button,
+:is(a,button).drm-nav-donate,
+:is(a,button).drm-nav-toggle,
+button[type="submit"],input[type="submit"],input[type="button"]{font-weight:400!important;text-transform:uppercase!important;}
+/* Remove decorative arrow pseudo-elements from CTA/button designs. */
+:is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::after,
+:is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::before{content:none!important;}
+
+/* Eyebrow labels: regular weight throughout the redesign. */
+body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-weight:400!important;}
+
+/* Subscribe footer colors: Burgundy on homepage; Blueberry on interior pages. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:#202945!important;}
+body.drm-homepage section:is(.subscribe,.subscription-section){background-color:#862633!important;}
+
+/* Button-like actions beyond the shared .btn classes. */
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important;}
+
+
+/* 2026-12 sitewide typography: 18px body baseline and normal-weight action buttons.
+   Target links styled as CTAs too; selectors intentionally exclude tiny icon-only controls. */
+body{font-size:18px}
+body :is(a,button,input)[class*="btn"],
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body :is(a,button).drm-nav-donate,
+body :is(a,button).fw-panel-link,
+body :is(a,button).ip-button,
+body :is(a,button).drm-support-cta,
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important}
+/* 18px is the base for text-bearing CTA buttons. Preserve compact icon/menu
+   controls and the narrow support drawer at their designed sizes. */
+body :is(a,button).btn,
+body :is(a,button).button,
+body :is(a,button).button-primary,
+body :is(a,button).cta-button,
+body :is(a,button).drm-water-btn,
+body :is(a,button).fw-panel-link,
+body :is(a,button).ip-button,
+body :is(a,button).drm-nav-donate,
+body button[type="submit"],
+body input[type="submit"],
+body input[type="button"]{font-size:18px!important;line-height:1.3}
+
+
+/* Link colors by surface: apply the matching drm-links-on-* class to a section or container.
+   Applies only to text links, not CTA/buttons, menus, or linked image/logo tiles.
+   Reuse these surface classes across the redesigned pages.
+   Water blue #62B1BD: white. White and light blue: DRM red.
+   Blueberry #202945: banana yellow. */
+:where(.drm-links-on-water,.drm-links-on-white,.drm-links-on-light-blue,.drm-links-on-blueberry)
+  a:not([class*="btn"]):not([class*="button"]):not([class*="cta"]):not([class*="nav"]):not([class*="logo"]):not([class*="tile"]):not([class*="card"]) {
+  color:var(--drm-surface-link-color)!important;
+}
+.drm-links-on-water{--drm-surface-link-color:#FFFFFF}
+.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:#862633}
+.drm-links-on-blueberry{--drm-surface-link-color:#FFC845}
+
+/* Unified interior newsletter signup — What We Do reference.
+   Home page intentionally excluded. Works with legacy and current section names.
+   This is presentation only; it does not imply a connected subscription service. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
+  background:#202945!important;color:#fff!important;padding:58px 0 62px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
+  display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)!important;
+  gap:54px!important;align-items:center!important;
+  width:min(1200px,calc(100% - 48px))!important;max-width:1200px!important;margin-inline:auto!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.eyebrow,.kicker,.gi-eyebrow,.ce-eyebrow,.vol-eyebrow,.ip-eyebrow,.drm-stay-connected-eyebrow){
+  color:#b5e3e9!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
+  margin-bottom:10px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) h2{
+  color:#fff!important;font-size:clamp(29px,3.2vw,42px)!important;
+  line-height:1.14!important;max-width:580px;margin:0 0 14px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) p{
+  color:#fff!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) form{
+  display:block!important;min-width:0;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:15px 12px!important;margin:0 0 17px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields) > :last-child{
+  grid-column:1/-1!important;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form) > label:nth-of-type(3){
+  grid-column:1/-1;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form) > button{
+  justify-self:start;grid-column:1/-1;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label{
+  display:block!important;color:#fff!important;font-size:14px!important;font-weight:700!important;
+  line-height:1.5;margin:0!important;min-width:0;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input{
+  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:52px!important;background:#fff!important;color:#202945!important;
+  border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;
+  font:inherit!important;margin:8px 0 0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
+  background:#62B1BD!important;border:0!important;border-radius:0!important;color:#fff!important;
+  min-height:50px!important;padding:13px 36px!important;font-size:18px!important;line-height:1.3!important;
+  font-weight:400!important;text-transform:uppercase!important;cursor:pointer!important;margin:0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input:focus-visible{
+  outline:3px solid #62b1bd!important;outline-offset:2px;
+}
+@media(max-width:800px){
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
+  padding:42px 0!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
+  grid-template-columns:1fr!important;gap:25px!important;
+ }
+}
+@media(max-width:460px){
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.gi-form,.ip-subscribe-form,.drm-stay-connected-fields){
+  grid-template-columns:1fr!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields) > :last-child{
+  grid-column:auto!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
+  width:100%;
+ }
+}
+
+
+/* Sitewide eyebrow typography — standard hero/section eyebrow labels.
+   Keep color contextual (dark/light backgrounds use their existing palette).
+   Do not apply to chapter numbering, form labels, or compact UI metadata. */
+body :is(
+  .eyebrow,
+  .kicker,
+  .drm-hero-kicker,
+  [class*="-eyebrow"],
+  [class*="__eyebrow"]
+){
+  font-size:16px!important;
+  font-weight:400!important;
+  letter-spacing:.13em!important;
+  line-height:1.4!important;
+  text-transform:uppercase!important;
+}
+
+/* Legacy page markup normalized by navigation.js; the homepage keeps its own layout. */
+body:not(.drm-homepage) section.drm-stay-connected{background:#202945!important;color:#fff!important}
+body.drm-homepage section.drm-stay-connected{background:#862633!important;color:#fff!important}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:#b5e3e9!important}
+body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:#fff!important;color:#202945!important;border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px 12px!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > :nth-child(3){grid-column:1/-1!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{grid-column:1/-1!important;justify-self:start}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-preview-note{display:none!important}
+@media(max-width:460px){body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{grid-template-columns:1fr!important}body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{width:100%!important}}
+
+/* Outlined CTA hover/focus standard. Applies only to button variants, not carousel controls or plain links. */
+body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+body .st-more button:is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+
+/* Hero Banana actions: preserve dark labels even where legacy button rules apply white text. */
+body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:#202945!important}
+
+/* Mandatory jagged top divider for every newsletter / Stay Connected block.
+   Reuse the shared mountain silhouette; retain the homepage's Burgundy color. */
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:#202945}
+body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:#862633}
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{
+ content:""!important;display:block!important;position:absolute!important;left:0;right:0;top:-25px!important;bottom:auto;width:100%;height:26px!important;background:var(--drm-subscribe-divider)!important;border:0!important;border-radius:0!important;transform:none!important;pointer-events:none;z-index:1;
+ clip-path:polygon(0 75%,12% 33%,23% 68%,38% 0,51% 65%,65% 19%,78% 63%,90% 26%,100% 75%,100% 100%,0 100%)!important;
+}
+@media(max-width:700px){body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{top:-15px!important;height:16px!important}}
+
+</style><style>:root{--navy:#202945;--water:#62B1BD;--red:#862633;--oat:#F3F1EF}*{box-sizing:border-box}body{margin:0;font:17px/1.65 Arial,sans-serif;color:var(--navy)}a{color:inherit}.wrap{width:min(1170px,calc(100% - 40px));margin:auto}.wide{width:min(1280px,calc(100% - 40px));margin:auto}header{background:white;border-bottom:1px solid #ddd}header .wide{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:20px 0}header a{text-decoration:none;font-weight:700}header nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}header .brand{font-size:18px;font-weight:900;margin-right:auto}.action{padding:10px 18px;background:var(--red);color:white;font-size:14px}.hero{background:var(--navy);color:white;padding:95px 0 105px}.eyebrow{color:#a8dbe2;text-transform:uppercase;letter-spacing:.12em;font-size:15px;font-weight:700}.hero h1{font-size:clamp(42px,6vw,78px);line-height:1.06;letter-spacing:-.04em;max-width:900px;margin:15px 0 23px}.hero p{font-size:clamp(19px,2vw,23px);max-width:760px}.btn{display:inline-block;text-decoration:none;padding:13px 23px;background:var(--water);color:#fff;font-weight:800}.section{padding:76px 0}.section h2{font-size:clamp(30px,4vw,48px);line-height:1.15}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}.card{padding:26px;background:var(--oat);border-top:4px solid var(--water);text-decoration:none;font-weight:700;min-height:115px}.card:hover{text-decoration:underline}.notice{padding:18px 22px;background:#f7f6f4;border-left:4px solid var(--red);font-size:14px}.subscribe{background:var(--navy);color:white;padding:58px 0}.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.subgrid h2{font-size:38px;line-height:1.2}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label{display:block;font-weight:700;font-size:14px}.fields label:last-child{grid-column:1/-1}.fields input{display:block;width:100%;padding:12px;border:1px solid #ccc;font:inherit}.subscribe button{background:var(--water);color:white;border:0;padding:13px 30px;font-weight:800;margin-top:15px;cursor:pointer}footer{background:#f3f1ef;padding:32px 0;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}@media(max-width:740px){.grid,.subgrid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.fields label:last-child{grid-column:auto}.hero{padding:60px 0}header nav{order:3}}</style><style>
+/* Mission & Vision — content-led editorial layout */
+
+.mv-mission{background:#fff}.mv-mission .mv-lead{font-size:clamp(23px,2.6vw,33px);line-height:1.5;max-width:960px}
+.mv-hero{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(32,41,69,.12) 0%,rgba(32,41,69,.28) 40%,rgba(32,41,69,.83) 48%,rgba(32,41,69,.94) 100%),url("../assets/mission-vision-hero.webp") left center/cover no-repeat;color:#fff;padding:116px 0 132px}
+
+.mv-hero .wrap{position:relative;z-index:1;max-width:700px;margin-left:auto;margin-right:max(20px,8vw)}.mv-hero h1{max-width:700px}.mv-hero p{max-width:560px;font-size:clamp(23px,2.7vw,34px);line-height:1.45;font-weight:400}.mv-hero .eyebrow{color:#FFC845}.mv-water-highlight{color:#62B1BD}
+.mv-section{padding:clamp(72px,8vw,112px) 0}.mv-section h2{font-size:clamp(36px,4.5vw,58px);line-height:1.1;letter-spacing:-.035em;margin:14px 0 22px}
+.mv-section .eyebrow{color:#862633}.mv-lead{font-size:clamp(20px,2vw,24px);max-width:840px;line-height:1.55}
+.mv-approach{background:#F3F1EF}.mv-approach-intro{max-width:810px;margin-bottom:48px}
+.mv-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mv-principle{background:#fff;border-top:5px solid #62B1BD;min-width:0;min-height:270px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}.mv-principle-photo{display:block;width:100%;height:100%;min-height:270px;object-fit:cover;object-position:center}.mv-principle-content{padding:clamp(20px,2.6vw,34px);min-width:0;display:flex;flex-direction:column;justify-content:center}
+.mv-principle:nth-child(2){border-color:#FFC845}.mv-principle:nth-child(3){border-color:#862633}.mv-principle:nth-child(4){border-color:#202945}
+.mv-principle-num{font-size:14px;letter-spacing:.11em;color:#66718a;font-weight:700}.mv-principle h3{font-size:clamp(26px,2.8vw,35px);margin:15px 0 14px;line-height:1.18}.mv-principle p{margin:0;font-size:18px;line-height:1.65}
+.mv-faith{background:#fff}.mv-faith-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:clamp(35px,6vw,100px);align-items:start}
+.mv-faith-intro{position:static}.mv-faith-intro p{font-size:19px;line-height:1.7}.mv-creed{background:#F3F1EF;padding:clamp(28px,4vw,55px);border-left:5px solid #62B1BD}.mv-creed h3{font-size:27px;margin:0 0 24px}.mv-creed p{font-size:18px;line-height:1.85;margin:0 0 22px}.mv-creed p:last-child{margin-bottom:0}
+.mv-related{position:relative;background:#202945;color:#FFFFFF;padding:75px 0 65px}
+.mv-related.drm-shaped-section::before{display:none}
+.mv-related-slant{position:absolute;top:-48px;left:0;width:100%;height:50px;color:#202945;line-height:0;pointer-events:none}
+.mv-related-slant svg{display:block;width:100%;height:100%;fill:currentColor}
+@media(max-width:700px){.mv-related-slant{top:-28px;height:30px}}.mv-related .mv-related-inner{max-width:880px}.mv-related .eyebrow{color:#FFC845!important;font-weight:700;letter-spacing:.12em}.mv-related h2{color:#FFFFFF!important;font-size:var(--drm-h2-size,clamp(32px,4vw,52px));line-height:1.1;letter-spacing:-.04em;margin:13px 0 20px}.mv-related p{color:#FFFFFF;font-size:clamp(18px,2vw,22px);line-height:1.55;max-width:760px;margin:0 0 28px}.mv-related .mv-primary-link{display:inline-flex;align-items:center;gap:14px;background:#FFC845;color:#202945!important;text-decoration:none;padding:16px 25px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;transition:background-color .2s ease}.mv-related .mv-primary-link:hover,.mv-related .mv-primary-link:focus-visible{background:#62B1BD;color:#202945!important}.mv-related .mv-primary-link span{font-size:20px;line-height:1}
+@media(max-width:750px){.mv-hero{background-position:29% center;background-image:linear-gradient(90deg,rgba(32,41,69,.82),rgba(32,41,69,.82)),url("../assets/mission-vision-hero.webp")}.mv-hero .wrap{margin:0 auto;max-width:calc(100% - 40px)}.mv-principles,.mv-faith-layout{grid-template-columns:1fr}.mv-faith-intro{position:static}.mv-hero{padding:80px 0 100px}.mv-principle{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}.mv-principle-content{padding:22px}.mv-principle-photo{min-height:270px}.mv-section{padding:66px 0}}
+@media(max-width:540px){.mv-principle{grid-template-columns:1fr}.mv-principle-photo{height:220px;min-height:0}.mv-principle-content{padding:24px}}
+
+/* Core Values — layered source artwork; responsive accessible value navigation. */
+.mv-values{background:#fbf7f0;color:#202945;overflow:hidden}
+.mv-values .mv-values-wrap{width:min(1200px,calc(100% - 32px));margin:auto}
+.mv-values-heading{text-align:center;max-width:920px;margin:0 auto 26px}
+.mv-values-heading .eyebrow{color:#862633!important;letter-spacing:.13em;text-transform:uppercase}
+.mv-values-heading h2{color:#202945;font-size:clamp(34px,4.5vw,60px);line-height:1.1;letter-spacing:-.04em;margin:13px 0 18px}
+.mv-values-heading p{font-size:clamp(17px,1.8vw,21px);line-height:1.55;max-width:840px;margin:0 auto;color:#202945}
+.mv-values-desktop-list{display:none;list-style:disc;padding-left:22px;margin:24px 0 0;color:#202945}
+.mv-values-desktop-list li{padding-left:3px;margin:0 0 13px;font-size:clamp(15px,1.2vw,17px);line-height:1.5}
+.mv-values-desktop-list li::marker{color:#862633}
+.mv-values-desktop-list strong{font-weight:800}
+.mv-values-figure{margin:0 auto;max-width:1185px}
+.mv-values-stage{position:relative;aspect-ratio:1185/515;width:100%;margin:0 auto;touch-action:pan-y}
+.mv-values-stage-inner{position:absolute;inset:0}
+.mv-values-layer{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:opacity .24s ease,filter .24s ease}
+.mv-values-layer-sun{z-index:1}
+.mv-values-layer-faith,.mv-values-layer-transformation{z-index:2}
+.mv-values-layer-trust,.mv-values-layer-dignity{z-index:3}
+.mv-values-layer-innovation{z-index:4}
+.mv-values-layer-mountains{z-index:5}
+.mv-values-hit{position:absolute;z-index:10;border:0;padding:0;background:transparent;border-radius:50%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);cursor:pointer}
+.mv-values-hit:focus-visible{outline:3px solid #862633;outline-offset:2px;background:rgba(255,255,255,.14)}
+.mv-values-hit[data-value="faith"]{left:16%;top:60%}
+.mv-values-hit[data-value="trust"]{left:32%;top:37%}
+.mv-values-hit[data-value="innovation"]{left:50%;top:33%}
+.mv-values-hit[data-value="dignity"]{left:68%;top:37%}
+.mv-values-hit[data-value="transformation"]{left:84%;top:60%}
+.mv-values-mobile-ui{margin:4px auto 24px;max-width:420px}
+.mv-values-mobile-nav{display:flex;align-items:center;justify-content:center;gap:8px}
+.mv-values-mobile-nav>button{width:44px;height:48px;flex:none;display:grid;place-items:center;border:0;border-radius:4px;background:transparent;color:#798397;font:400 30px/1 Arial,sans-serif;cursor:pointer;transition:color .2s ease,background-color .2s ease}
+.mv-values-mobile-nav>button:hover,.mv-values-mobile-nav>button:focus-visible{background:rgba(32,41,69,.06);color:#202945}.mv-values-mobile-nav>button:focus-visible{outline:2px solid #202945;outline-offset:2px}
+.mv-values-mobile-status{flex:1;min-width:0;min-height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
+.mv-values-mobile-label{font-size:clamp(19px,5vw,25px);font-weight:800;line-height:1.2}
+.mv-values-mobile-description{max-width:300px;margin:0;color:#202945;font-size:15px;line-height:1.5}
+.mv-values-dots{display:flex;gap:14px;justify-content:center;align-items:center;margin:16px auto 0}
+.mv-values-dots button{width:15px;height:15px;border-radius:50%;border:0;background:#D1D5DB;opacity:1;padding:0;cursor:pointer}
+.mv-values-dots button[aria-current="true"]{outline:2px solid #202945;outline-offset:3px}
+.mv-values-dots button:focus-visible{outline:3px solid #862633;outline-offset:4px}
+.mv-values-outcomes{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;max-width:780px;margin:15px auto 20px}
+.mv-values-outcome{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;text-align:left;font-size:clamp(13px,3vw,19px);font-weight:800;line-height:1.25;color:#202945}
+.mv-values-outcome svg{width:34px;height:34px;flex:none;color:#202945}
+.mv-values-outcome+.mv-values-outcome{border-left:2px solid #FFC845;padding-left:12px}
+@media(max-width:719px){
+ .mv-values-stage-inner{transform:scaleX(.94);transform-origin:center center}
+ .mv-values-layer[data-value].is-muted{opacity:.32}
+ .mv-values-layer[data-value].is-active{opacity:1;filter:drop-shadow(0 3px 5px rgba(32,41,69,.15))}
+ .mv-values-stage{margin:8px auto 0}
+}
+@media(min-width:720px){
+ /* Desktop/tablet artwork is informational, not an interactive control. */
+ .mv-values-hit{display:none}
+ .mv-values-stage{touch-action:auto}
+ .mv-values .mv-values-wrap{width:min(1200px,calc(100% - 48px))}
+ .mv-values-mobile-ui{display:none}
+ .mv-values-outcomes{margin:6px auto 0;gap:28px}
+ .mv-values-outcome{gap:16px}
+ .mv-values-outcome svg{width:46px;height:46px}
+ .mv-values-outcome+.mv-values-outcome{padding-left:28px}
+}
+/* Desktop editorial split: text left, original layered petal artwork right. */
+@media(min-width:960px){
+ .mv-values .mv-values-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,72px);align-items:center}
+ .mv-values-heading{text-align:left;max-width:none;margin:0}
+ .mv-values-heading p{margin:0;max-width:520px}
+ .mv-values-desktop-list{display:block}
+ .mv-values-figure{width:100%;min-width:0;max-width:none;margin:0}
+ .mv-values-stage{margin:0}
+ .mv-values-outcomes{margin-top:12px;gap:12px}
+ .mv-values-outcome{font-size:clamp(12px,1.17vw,16px);gap:9px}
+ .mv-values-outcome svg{width:36px;height:36px}
+ .mv-values-outcome+.mv-values-outcome{padding-left:14px}
+}
+@media(max-width:420px){
+ .mv-values .mv-values-wrap{width:calc(100% - 24px)}
+ .mv-values-outcomes{gap:8px}
+ .mv-values-outcome{gap:6px}
+ .mv-values-outcome svg{width:28px;height:28px}
+ .mv-values-outcome+.mv-values-outcome{padding-left:10px}
+}
+@media(prefers-reduced-motion:reduce){.mv-values-layer{transition:none}}
+</style><style data-drm-revision="2026-12-17">
+body:not(.drm-homepage) section.subscribe,body:not(.drm-homepage) section.subscribe.drm-stay-connected{background:#862633!important;--drm-subscribe-divider:#862633}body:not(.drm-homepage) section.subscribe::before{background:#862633!important}
+</style></head><body><a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'">Skip to content</a><header><div class="wide"><a class="brand" href="../index.html">DENVER RESCUE MISSION</a><nav aria-label="Primary"><a href="../what-we-do.html">What We Do</a><a href="../who-we-are.html">Who We Are</a><a href="../get-involved.html">Get Involved</a><a href="../ways-to-give.html">Ways to Give</a><a href="../get-help.html">Get Help</a></nav><a class="action" href="https://denverrescuemission.org/ways-to-give/">Donate Now</a></div></header><main id="main">
+<section class="hero mv-hero" aria-labelledby="mv-title"><div class="wrap">
+<div class="eyebrow">Who We Are / Our Mission</div>
+<h1 id="mv-title">Our vision is to end<br>homelessness,<br><span class="mv-water-highlight">one life at a time.</span></h1>
+<p>Through the power of Christ, work to bring an end to homelessness in Metro Denver and Northern Colorado, one life at a time.</p>
+
+</div></section>
+<section class="mv-section mv-mission" id="our-mission" aria-labelledby="mission-title"><div class="wrap"><div class="eyebrow">Our purpose</div><h2 id="mission-title">Our Mission</h2><p class="mv-lead">Denver Rescue Mission is changing lives in the name of Christ by meeting people at their physical and spiritual points of need with the goal of returning them to society as productive, self-sufficient citizens.</p></div></section>
+<section class="mv-section mv-approach" id="our-approach" aria-labelledby="approach-title"><div class="wrap">
+<div class="mv-approach-intro"><div class="eyebrow">What guides our work</div><h2 id="approach-title">Our Christ-Centered Approach</h2>
+<p class="mv-lead">In an ever-changing world, Christ has always been at the center of our work. Our Christ-Centered Approach focuses on four key areas:</p></div>
+<div class="mv-principles">
+<article class="mv-principle"><img class="mv-principle-photo" src="https://denverrescuemission.org/wp-content/uploads/2024/01/2401_DRM_All-Staff_CCA_Engage-Mercifully.webp" alt="Denver Rescue Mission team illustrating Engage Mercifully" loading="lazy" decoding="async" width="900" height="600"><div class="mv-principle-content"><h3>Engage Mercifully</h3><p>Loving our neighbor as ourselves, without judgement.</p></div></article>
+<article class="mv-principle"><img class="mv-principle-photo" src="https://denverrescuemission.org/wp-content/uploads/2024/01/2401_DRM_All-Staff_CCA_Work-Holistically.webp" alt="Denver Rescue Mission team illustrating Work Holistically" loading="lazy" decoding="async" width="900" height="600"><div class="mv-principle-content"><h3>Work Holistically</h3><p>Recognizing that we are complex beings who require complex solutions (biological, psychological, social, and spiritual).</p></div></article>
+<article class="mv-principle"><img class="mv-principle-photo" src="https://denverrescuemission.org/wp-content/uploads/2024/01/2401_DRM_All-Staff_CCA_Speak-Truthfully.webp" alt="Denver Rescue Mission team illustrating Speak Truthfully" loading="lazy" decoding="async" width="900" height="600"><div class="mv-principle-content"><h3>Speak Truthfully</h3><p>Speaking hard truths: first to ourselves and then into the lives of the people we serve and systems we engage within.</p></div></article>
+<article class="mv-principle"><img class="mv-principle-photo" src="https://denverrescuemission.org/wp-content/uploads/2024/01/2401_DRM_All-Staff_CCA_Believe-Miracles.webp" alt="Denver Rescue Mission team illustrating Believe in Miracles" loading="lazy" decoding="async" width="900" height="600"><div class="mv-principle-content"><h3>Believe in Miracles</h3><p>Believing that all lasting growth and healing depends upon the miraculous work of God.</p></div></article>
+</div></div></section>
+<section class="mv-section mv-faith" id="statement-of-faith" aria-labelledby="faith-title"><div class="wrap mv-faith-layout">
+<div class="mv-faith-intro"><div class="eyebrow">What we believe</div><h2 id="faith-title">Our Statement of Faith</h2>
+<p>Denver Rescue Mission is a non-denominational Christian organization. We are committed to the following essential truths of biblical Christianity. All employees sign our statement of faith:</p></div>
+<div class="mv-creed"><h3>Apostles Creed</h3>
+<p>I believe in God, the Father almighty,<br>
+creator of heaven and earth.</p>
+<p>I believe in Jesus Christ, his only Son, our Lord,<br>
+who was conceived by the Holy Spirit<br>
+and born of the Virgin Mary.<br>
+He suffered under Pontius Pilate,<br>
+was crucified, died, and was buried;<br>
+he descended to hell.<br>
+On the third day he rose again.<br>
+He ascended to heaven<br>
+and is seated at the right hand of God the Father almighty.<br>
+From there he will come to judge the living and the dead.</p>
+<p>I believe in the Holy Spirit,<br>
+the universal church,<br>
+the communion of saints,<br>
+the forgiveness of sins,<br>
+the resurrection of the body,<br>
+and the life everlasting.</p>
+</div></div></section>
+<section class="mv-section mv-values" id="core-values" aria-labelledby="mv-values-title">
+<div class="mv-values-wrap">
+<div class="mv-values-heading">
+<div class="eyebrow">Our Core Values</div>
+<h2 id="mv-values-title">What guides our work</h2>
+<p>These principles shape how we work, serve and grow, influencing Organizational Excellence and Guest-Focused Impact.</p>
+<ul class="mv-values-desktop-list" aria-label="Our five core values">
+<li><strong>Faith:</strong> We serve in the name of Christ, trusting God to guide our work and the hope we share.</li>
+<li><strong>Trust:</strong> We build honest, dependable relationships through respect, accountability and consistent care.</li>
+<li><strong>Innovation:</strong> We seek thoughtful, creative ways to meet changing needs and open new possibilities.</li>
+<li><strong>Dignity:</strong> We honor every person’s worth, listening with compassion and treating neighbors with respect.</li>
+<li><strong>Transformation:</strong> We believe change is possible and walk alongside people as they pursue lasting stability.</li>
+</ul>
+</div>
+<div class="mv-values-figure">
+<div class="mv-values-stage" role="group" aria-label="Our five core values illustrated as petals rising behind a Colorado mountain sunrise.">
+<div class="mv-values-stage-inner">
+<img class="mv-values-layer mv-values-layer-sun" src="../assets/core-values/core-values-sun.webp" alt=""  width="830" height="361" decoding="async">
+<img class="mv-values-layer mv-values-layer-faith" src="../assets/core-values/core-values-faith.webp" alt="" data-value="faith" width="830" height="361" decoding="async">
+<img class="mv-values-layer mv-values-layer-transformation" src="../assets/core-values/core-values-transformation.webp" alt="" data-value="transformation" width="830" height="361" decoding="async">
+<img class="mv-values-layer mv-values-layer-trust" src="../assets/core-values/core-values-trust.webp" alt="" data-value="trust" width="830" height="361" decoding="async">
+<img class="mv-values-layer mv-values-layer-dignity" src="../assets/core-values/core-values-dignity.webp" alt="" data-value="dignity" width="830" height="361" decoding="async">
+<img class="mv-values-layer mv-values-layer-innovation" src="../assets/core-values/core-values-innovation.webp" alt="" data-value="innovation" width="830" height="361" decoding="async">
+<img class="mv-values-layer mv-values-layer-mountains" src="../assets/core-values/core-values-mountains.webp" alt=""  width="830" height="361" decoding="async">
+<button type="button" class="mv-values-hit" data-value="faith" aria-label="Select Faith" aria-pressed="true"></button>
+<button type="button" class="mv-values-hit" data-value="trust" aria-label="Select Trust" aria-pressed="false"></button>
+<button type="button" class="mv-values-hit" data-value="innovation" aria-label="Select Innovation" aria-pressed="false"></button>
+<button type="button" class="mv-values-hit" data-value="dignity" aria-label="Select Dignity" aria-pressed="false"></button>
+<button type="button" class="mv-values-hit" data-value="transformation" aria-label="Select Transformation" aria-pressed="false"></button>
+</div>
+</div>
+<div class="mv-values-outcomes">
+<div class="mv-values-outcome">
+<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="5" y="32" width="7" height="11"/><rect x="16" y="25" width="7" height="18"/><rect x="27" y="16" width="7" height="27"/><rect x="38" y="6" width="7" height="37"/></svg>
+<span>Organizational<br>Excellence</span>
+</div>
+<div class="mv-values-outcome">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="15" r="7"/><circle cx="9" cy="20" r="5"/><circle cx="39" cy="20" r="5"/><path d="M12 43v-5c0-8 5-13 12-13s12 5 12 13v5M2 41v-5c0-6 4-9 9-9M46 41v-5c0-6-4-9-9-9"/></svg>
+<span>Guest-Focused<br>Impact</span>
+</div>
+</div>
+</div>
+<div class="mv-values-mobile-ui">
+<div class="mv-values-mobile-nav" role="group" aria-label="Browse our core values">
+<button type="button" class="mv-values-prev" aria-label="Previous core value">‹</button>
+<div class="mv-values-mobile-status" aria-live="polite" aria-atomic="true"><div class="mv-values-mobile-label">Faith</div><p class="mv-values-mobile-description">We serve in the name of Christ, trusting God to guide our work and the hope we share.</p></div>
+<button type="button" class="mv-values-next" aria-label="Next core value">›</button>
+</div>
+<div class="mv-values-dots" role="group" aria-label="Select a core value">
+<button type="button" data-value="faith" aria-label="Faith" aria-current="true"></button>
+<button type="button" data-value="trust" aria-label="Trust" aria-current="false"></button>
+<button type="button" data-value="innovation" aria-label="Innovation" aria-current="false"></button>
+<button type="button" data-value="dignity" aria-label="Dignity" aria-current="false"></button>
+<button type="button" data-value="transformation" aria-label="Transformation" aria-current="false"></button>
+</div>
+</div>
+
+</div>
+</section>
+<script id="mv-core-values-interaction">
+(function(){
+"use strict";
+const root=document.getElementById("core-values");
+if(!root)return;
+const values=["faith","trust","innovation","dignity","transformation"];
+const descriptions={
+ faith:"We serve in the name of Christ, trusting God to guide our work and the hope we share.",
+ trust:"We build honest, dependable relationships through respect, accountability and consistent care.",
+ innovation:"We seek thoughtful, creative ways to meet changing needs and open new possibilities.",
+ dignity:"We honor every person’s worth, listening with compassion and treating neighbors with respect.",
+ transformation:"We believe change is possible and walk alongside people as they pursue lasting stability."
+};
+const layers=Array.from(root.querySelectorAll(".mv-values-layer[data-value]"));
+const hits=Array.from(root.querySelectorAll(".mv-values-hit"));
+const dots=Array.from(root.querySelectorAll(".mv-values-dots button"));
+const prev=root.querySelector(".mv-values-prev");
+const next=root.querySelector(".mv-values-next");
+const label=root.querySelector(".mv-values-mobile-label");
+const description=root.querySelector(".mv-values-mobile-description");
+const stage=root.querySelector(".mv-values-stage");
+const mobile=window.matchMedia("(max-width:719px)");
+let current=0;
+function select(index){
+ current=(index+values.length)%values.length;
+ const value=values[current];
+ layers.forEach(layer=>{
+  const selected=layer.dataset.value===value;
+  layer.classList.toggle("is-active",selected);
+  layer.classList.toggle("is-muted",!selected);
+ });
+ hits.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.value===value)));
+ dots.forEach(button=>button.setAttribute("aria-current",String(button.dataset.value===value)));
+ label.textContent=value.charAt(0).toUpperCase()+value.slice(1);
+ description.textContent=descriptions[value];
+}
+hits.forEach(button=>button.addEventListener("click",()=>select(values.indexOf(button.dataset.value))));
+dots.forEach(button=>button.addEventListener("click",()=>select(values.indexOf(button.dataset.value))));
+prev.addEventListener("click",()=>select(current-1));
+next.addEventListener("click",()=>select(current+1));
+let startX=null;
+stage.addEventListener("touchstart",event=>{if(mobile.matches&&event.changedTouches.length===1)startX=event.changedTouches[0].clientX},{passive:true});
+stage.addEventListener("touchend",event=>{if(startX===null)return;const delta=event.changedTouches[0].clientX-startX;startX=null;if(Math.abs(delta)>45)select(current+(delta<0?1:-1))},{passive:true});
+select(current);
+})();
+</script>
+<section class="mv-related" data-drm-divider="manual" aria-labelledby="mv-related-title"><div class="mv-related-slant" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 100 L1000 0 L1000 100 Z"></path></svg></div><div class="wrap"><div class="mv-related-inner"><div class="eyebrow">Our mission in action</div><h2 id="mv-related-title">How your support helps end homelessness.</h2><p>Your generosity makes more than a single moment of help possible. Through five connected strategies, Denver Rescue Mission meets immediate needs, builds relationships and helps people move toward lasting stability.</p><a class="mv-primary-link" href="../what-we-do.html">Explore What We Do <span aria-hidden="true">↗</span></a></div></div></section><section class="subscribe"><div class="wrap subgrid"><div><div class="eyebrow">News & Stories</div><h2>Stay connected.</h2><p>Together, we can end homelessness, one life at a time. Sign up for emails from Denver Rescue Mission to receive our newsletter, stories of changed lives, and updates from across our community.</p></div><form onsubmit="event.preventDefault()"><div class="fields"><label>First Name<input name="first_name" autocomplete="given-name" required></label><label>Last Name<input name="last_name" autocomplete="family-name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div><button type="submit">Subscribe</button></form></div></section></main><footer><div class="wrap"><span>Denver Rescue Mission · Website redesign prototype</span><a href="../website-design-standards.html">Website Design Standards</a><a href="../index.html">Homepage</a></div></footer><script src="../assets/navigation.js" defer></script></body></html>

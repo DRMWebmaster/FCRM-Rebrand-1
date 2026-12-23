@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stories | Denver Rescue Mission</title><meta name="description" content="Meet the people behind Denver Rescue Mission. Explore stories of changed lives, community in action and the voices of our Mission."><style data-merged-from="assets/site-overrides.css">
+:root{--drm-navy:#202945;--drm-water:#62b1bd;--drm-burgundy:#862633;--drm-placeholder:#666666;--drm-white:#ffffff}
+/* Shared prototype refinements. Link from HTML after any page-specific styles. */
+a.btn[href],button.btn,.button-primary{transition:background-color .2s ease,color .2s ease}
+button[style*="#62b1bd"],a[style*="#62b1bd"]{color:#fff}
+img[src*="placehold.co"]{background:#666666;object-fit:cover}
+
+/* DRM Rebrand 1.1 — brand color foundation (applies where linked after page styles) */
+:root{
+ --drm-red:#862633;
+ --drm-blueberry:#202945;--drm-blueberry-medium:#535A6D;--drm-blueberry-light:#A5A5B1;
+ --drm-water:#62B1BD;--drm-water-medium:#94C5CC;--drm-water-light:#CCE1E4;
+ --drm-banana:#FFC845;--drm-banana-medium:#F8D378;--drm-banana-light:#FCE9C1;
+ --drm-oatmeal:#D7D2CB;--drm-oatmeal-medium:#E3DFDA;--drm-oatmeal-light:#F3F1EF;
+ --drm-pumpkin:#F68A32;--drm-pumpkin-medium:#FEAF6C;--drm-pumpkin-light:#FFDCBE;
+ --drm-bell-pepper:#648C1C;--drm-bell-pepper-medium:#92AC63;--drm-bell-pepper-light:#CFDAB8;
+ --drm-apple:#D8292F;--drm-apple-medium:#ED7567;--drm-apple-light:#FDC4BB;
+ --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:#fff;
+}
+/* Blueberry-led strategy cards; no multicolored category coding. */
+.strategy-tab,.strategy-card,.strategy-tile{--strategy-color:var(--drm-blueberry)}
+.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:white}
+/* Consistent high-contrast CTA behavior, respecting existing visual variants. */
+a.btn:not(.outline):not(.light):not(.white),button.btn:not(.outline):not(.light):not(.white){
+ background:var(--drm-water);border-color:var(--drm-water);color:white;
+}
+a.btn:not(.outline):not(.light):not(.white):hover,button.btn:not(.outline):not(.light):not(.white):hover{
+ background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:white;
+}
+a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
+
+/* v1.1 visual hierarchy: keep Blueberry predominant, add warm neutrals and selective Banana. */
+:root{--paper:var(--drm-oatmeal-light);--cream:var(--drm-oatmeal-light);--fog:var(--drm-oatmeal-light);--gray:var(--drm-oatmeal-light);--yellow:var(--drm-banana);--gold:var(--drm-banana)}
+/* A bright accent on dark fields; yellow always uses Blueberry text. */
+.section.navy .eyebrow,.continuum .eyebrow,.hero .eyebrow,.band .eyebrow,
+.story .eyebrow,.final .eyebrow,.bridge .eyebrow{color:var(--drm-banana)}
+/* Give the homepage a softer, warmer rhythm without replacing the hero. */
+.section.fog,.intro,.chapter.tinted,.faq,.programs:not(.story){background-color:var(--drm-oatmeal-light)}
+/* Unify core strategies in Blueberry, including selected cards. */
+.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:white}
+.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:white}
+.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:white}
+.strategy-tab:hover{background:var(--drm-blueberry-medium);color:white}
+/* White text on dark feature blocks, Blueberry text on yellow. */
+.band[style*="background"] .eyebrow{color:inherit}
+.drm-banana-highlight{background:var(--drm-banana);color:var(--drm-blueberry)}
+.drm-banana-highlight :is(h1,h2,h3,p,span){color:var(--drm-blueberry)}
+/* Restrict strong DRM Red to intentionally chosen components rather than strategy coding. */
+.program-card:nth-child(2n),.program-card,.action-card{border-top-color:var(--drm-water)}
+/* Accessible keyboard indication, motion reduced for people who request it. */
+:where(a,button,summary):focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
+
+/* Shared heading system for the DRM redesign (December 2026).
+   One editorial scale across pages. WordPress/Kadence implementation reference:
+   Hero / H1 72px max; Section / H2 52px max; Subsection / H3 30px max;
+   Detail / H4 24px max. Use semantic elements rather than size-only headings.
+   Specificity below intentionally beats legacy inline page stylesheet rules. */
+:root{
+  --drm-body-size:20px;
+  --drm-h1-size:clamp(42px,5.4vw,72px);
+  --drm-h2-size:clamp(32px,4vw,52px);
+  --drm-h3-size:clamp(24px,2.5vw,30px);
+  --drm-h4-size:clamp(20px,2vw,24px);
+  --drm-heading-leading:1.1;
+  --drm-heading-tracking:-.04em;
+}
+body :is(main,section,article) p:not(.note):not(.prototype-label):not(.eyebrow):not(.tag):not(.chip):not(.drm-vision-copy){
+  font-size:var(--drm-body-size);
+  line-height:1.6;
+}
+body h1,body .hero h1,body .mv-hero h1{
+  font-size:var(--drm-h1-size)!important;
+  line-height:1.06!important;
+  letter-spacing:var(--drm-heading-tracking);
+}
+body h2,
+body .section h2,
+body .band h2,
+body .drm-involved-header h2,
+body .drm-stories-carousel__top h2,
+body #strategy-stories-concept .ss-heading h2,
+body #strategies-fullwidth-v2 .fw-heading h2,
+body .mv-section h2{
+  font-size:var(--drm-h2-size)!important;
+  line-height:var(--drm-heading-leading)!important;
+  letter-spacing:var(--drm-heading-tracking);
+}
+body h3,
+body .section h3,
+body .mv-principle h3{
+  font-size:var(--drm-h3-size)!important;
+  line-height:1.18!important;
+  letter-spacing:-.03em;
+}
+body h4{font-size:var(--drm-h4-size)!important;line-height:1.2!important;letter-spacing:-.025em}
+/* Intentional component roles: smaller text in dense cards and forms. */
+body .subscription-section h2,
+body .subscribe h2,
+body .subgrid h2{
+  font-size:clamp(30px,3.2vw,42px)!important;
+  line-height:1.14!important;
+}
+body .drm-portrait-card h3,
+body .drm-involved-body h3,
+body .program-card h3,
+body #strategy-stories-concept .ss-card h3{
+  font-size:clamp(22px,2vw,28px)!important;
+  line-height:1.17!important;
+}
+body #strategy-stories-concept .ss-feature h3,
+body #strategies-fullwidth-v2 .fw-panel h3,
+body .strategy-copy h3{
+  font-size:clamp(28px,3vw,38px)!important;
+  line-height:1.14!important;
+}
+/* The homepage vision is a distinct display statement, not a section heading. */
+body :is(.vision,.vision-statement) :is(h1,h2,h3,p){
+  font-size:clamp(23px,2.6vw,30px)!important;
+}
+@media(max-width:640px){
+  body :is(main,section,article) p:not(.note):not(.prototype-label):not(.eyebrow):not(.tag):not(.chip){line-height:1.55}
+}
+
+/* Readable pre-heading labels across all prototypes (formerly ~11–13px). */
+body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-size:clamp(15px,1.25vw,17px) !important;line-height:1.45;letter-spacing:.11em;}
+
+/* Homepage vision: independent editable font size, rather than inherited body text. */
+.drm-vision-statement .drm-vision-copy{font-size:2.5em!important;line-height:1.38;}
+/* Site-wide normal-weight button labels; leave navigation links and body links alone. */
+:is(a,button,input[type="submit"],input[type="button"]).btn,
+:is(a,button).button,
+:is(a,button).button-primary,
+:is(a,button).cta-button,
+:is(a,button).drm-nav-donate,
+:is(a,button).drm-nav-toggle,
+button[type="submit"],input[type="submit"],input[type="button"]{font-weight:400!important;text-transform:uppercase!important;}
+/* Remove decorative arrow pseudo-elements from CTA/button designs. */
+:is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::after,
+:is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::before{content:none!important;}
+
+/* Eyebrow labels: regular weight throughout the redesign. */
+body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-weight:400!important;}
+
+/* Subscribe footer colors: Burgundy on homepage; Blueberry on interior pages. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:#202945!important;}
+body.drm-homepage section:is(.subscribe,.subscription-section){background-color:#862633!important;}
+
+/* Button-like actions beyond the shared .btn classes. */
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important;}
+
+
+/* 2026-12 sitewide typography: 18px body baseline and normal-weight action buttons.
+   Target links styled as CTAs too; selectors intentionally exclude tiny icon-only controls. */
+body{font-size:18px}
+body :is(a,button,input)[class*="btn"],
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body :is(a,button).drm-nav-donate,
+body :is(a,button).fw-panel-link,
+body :is(a,button).ip-button,
+body :is(a,button).drm-support-cta,
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important}
+/* 18px is the base for text-bearing CTA buttons. Preserve compact icon/menu
+   controls and the narrow support drawer at their designed sizes. */
+body :is(a,button).btn,
+body :is(a,button).button,
+body :is(a,button).button-primary,
+body :is(a,button).cta-button,
+body :is(a,button).drm-water-btn,
+body :is(a,button).fw-panel-link,
+body :is(a,button).ip-button,
+body :is(a,button).drm-nav-donate,
+body button[type="submit"],
+body input[type="submit"],
+body input[type="button"]{font-size:18px!important;line-height:1.3}
+
+
+/* Link colors by surface: apply the matching drm-links-on-* class to a section or container.
+   Applies only to text links, not CTA/buttons, menus, or linked image/logo tiles.
+   Reuse these surface classes across the redesigned pages.
+   Water blue #62B1BD: white. White and light blue: DRM red.
+   Blueberry #202945: banana yellow. */
+:where(.drm-links-on-water,.drm-links-on-white,.drm-links-on-light-blue,.drm-links-on-blueberry)
+  a:not([class*="btn"]):not([class*="button"]):not([class*="cta"]):not([class*="nav"]):not([class*="logo"]):not([class*="tile"]):not([class*="card"]) {
+  color:var(--drm-surface-link-color)!important;
+}
+.drm-links-on-water{--drm-surface-link-color:#FFFFFF}
+.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:#862633}
+.drm-links-on-blueberry{--drm-surface-link-color:#FFC845}
+
+/* Unified interior newsletter signup — What We Do reference.
+   Home page intentionally excluded. Works with legacy and current section names.
+   This is presentation only; it does not imply a connected subscription service. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
+  background:#202945!important;color:#fff!important;padding:58px 0 62px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
+  display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)!important;
+  gap:54px!important;align-items:center!important;
+  width:min(1200px,calc(100% - 48px))!important;max-width:1200px!important;margin-inline:auto!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.eyebrow,.kicker,.gi-eyebrow,.ce-eyebrow,.vol-eyebrow,.ip-eyebrow,.drm-stay-connected-eyebrow){
+  color:#b5e3e9!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
+  margin-bottom:10px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) h2{
+  color:#fff!important;font-size:clamp(29px,3.2vw,42px)!important;
+  line-height:1.14!important;max-width:580px;margin:0 0 14px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) p{
+  color:#fff!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) form{
+  display:block!important;min-width:0;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:15px 12px!important;margin:0 0 17px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields) > :last-child{
+  grid-column:1/-1!important;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form) > label:nth-of-type(3){
+  grid-column:1/-1;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form) > button{
+  justify-self:start;grid-column:1/-1;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label{
+  display:block!important;color:#fff!important;font-size:14px!important;font-weight:700!important;
+  line-height:1.5;margin:0!important;min-width:0;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input{
+  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:52px!important;background:#fff!important;color:#202945!important;
+  border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;
+  font:inherit!important;margin:8px 0 0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
+  background:#62B1BD!important;border:0!important;border-radius:0!important;color:#fff!important;
+  min-height:50px!important;padding:13px 36px!important;font-size:18px!important;line-height:1.3!important;
+  font-weight:400!important;text-transform:uppercase!important;cursor:pointer!important;margin:0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input:focus-visible{
+  outline:3px solid #62b1bd!important;outline-offset:2px;
+}
+@media(max-width:800px){
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
+  padding:42px 0!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
+  grid-template-columns:1fr!important;gap:25px!important;
+ }
+}
+@media(max-width:460px){
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.gi-form,.ip-subscribe-form,.drm-stay-connected-fields){
+  grid-template-columns:1fr!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields) > :last-child{
+  grid-column:auto!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
+  width:100%;
+ }
+}
+
+
+/* Sitewide eyebrow typography — standard hero/section eyebrow labels.
+   Keep color contextual (dark/light backgrounds use their existing palette).
+   Do not apply to chapter numbering, form labels, or compact UI metadata. */
+body :is(
+  .eyebrow,
+  .kicker,
+  .drm-hero-kicker,
+  [class*="-eyebrow"],
+  [class*="__eyebrow"]
+){
+  font-size:16px!important;
+  font-weight:400!important;
+  letter-spacing:.13em!important;
+  line-height:1.4!important;
+  text-transform:uppercase!important;
+}
+
+/* Legacy page markup normalized by navigation.js; the homepage keeps its own layout. */
+body:not(.drm-homepage) section.drm-stay-connected{background:#202945!important;color:#fff!important}
+body.drm-homepage section.drm-stay-connected{background:#862633!important;color:#fff!important}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:#b5e3e9!important}
+body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:#fff!important;color:#202945!important;border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px 12px!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > :nth-child(3){grid-column:1/-1!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{grid-column:1/-1!important;justify-self:start}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-preview-note{display:none!important}
+@media(max-width:460px){body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{grid-template-columns:1fr!important}body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{width:100%!important}}
+
+/* Outlined CTA hover/focus standard. Applies only to button variants, not carousel controls or plain links. */
+body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+body .st-more button:is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+
+/* Hero Banana actions: preserve dark labels even where legacy button rules apply white text. */
+body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:#202945!important}
+
+/* Mandatory jagged top divider for every newsletter / Stay Connected block.
+   Reuse the shared mountain silhouette; retain the homepage's Burgundy color. */
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:#202945}
+body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:#862633}
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{
+ content:""!important;display:block!important;position:absolute!important;left:0;right:0;top:-25px!important;bottom:auto;width:100%;height:26px!important;background:var(--drm-subscribe-divider)!important;border:0!important;border-radius:0!important;transform:none!important;pointer-events:none;z-index:1;
+ clip-path:polygon(0 75%,12% 33%,23% 68%,38% 0,51% 65%,65% 19%,78% 63%,90% 26%,100% 75%,100% 100%,0 100%)!important;
+}
+@media(max-width:700px){body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{top:-15px!important;height:16px!important}}
+
+</style><style>
+:root{--st-navy:#202945;--st-red:#862633;--st-water:#62b1bd;--st-gold:#ffc845;--st-oat:#f3f1ef}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--st-navy);font:18px/1.6 Arial,Helvetica,sans-serif}.st [hidden]{display:none!important}.st-wrap{width:min(1170px,calc(100% - 64px));margin:auto}.st h1,.st h2,.st h3,.st p{margin:0}.st h1,.st h2,.st h3{line-height:1.13;letter-spacing:-.035em}.st-eyebrow{display:block;text-transform:uppercase;letter-spacing:.11em;font-size:16px;font-weight:400;color:var(--st-red);line-height:1.4;margin-bottom:12px}.st a:focus-visible,.st button:focus-visible,.st input:focus-visible{outline:3px solid var(--st-water);outline-offset:4px}
+.st-hero{background:var(--st-navy);color:#fff;padding:clamp(55px,7vw,88px) 0}.st-hero .st-eyebrow{color:var(--st-gold)}.st-hero .st-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:clamp(24px,6vw,80px)}.st-hero h1{max-width:760px}.st-hero p{color:#fff;max-width:470px;padding-bottom:5px}
+.st-feed{padding:clamp(42px,5vw,72px) 0 82px}.st-filter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-bottom:36px;padding-bottom:25px;border-bottom:1px solid #d7d2cb}.st-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.st-filter-choice{font:400 16px/1.3 Arial,sans-serif;color:var(--st-navy);background:var(--st-oat);border:1px solid transparent;min-height:45px;padding:10px 17px;cursor:pointer}.st-filter-choice[aria-pressed="true"]{background:var(--st-navy);color:#fff}.st-filter-choice:hover:not([aria-pressed="true"]){border-color:var(--st-navy)}.st-search{display:flex;align-items:center;gap:10px;min-width:220px;max-width:100%;flex:1 1 210px;max-width:290px}.st-search input{width:100%;border:1px solid #a5a5b1;background:#fff;min-height:45px;padding:11px 14px;color:var(--st-navy);font:inherit;font-size:16px}.st-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;row-gap:48px}.st-story{min-width:0;display:flex;flex-direction:column}.st-photo{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--st-oat)}.st-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;transition:transform .25s ease}.st-photo:hover img{transform:scale(1.025)}.st-card-copy{display:flex;flex-direction:column;flex:1;padding:20px 0 0}.st-card-copy .st-eyebrow{font-size:14px!important;letter-spacing:.1em!important;margin-bottom:9px}.st-card-copy h3 a,.st-card-copy h2 a{color:inherit;text-decoration:none}.st-card-copy h3 a:hover,.st-card-copy h2 a:hover{text-decoration:underline;text-underline-offset:4px}.st-story p{margin-top:13px;font-size:18px!important;color:#465269}.st-card-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:13px;margin-top:auto;padding-top:20px}.st-read{font-size:18px;color:var(--st-red);font-weight:700;text-underline-offset:4px}.st-read span{display:inline-block;text-decoration:none}.st-card-bottom time{font-size:14px;color:#626a79}
+.st-feature{grid-column:1/-1;display:grid;grid-template-columns:1.15fr .85fr;background:var(--st-oat);margin-bottom:6px}.st-feature .st-photo{aspect-ratio:auto;min-height:390px}.st-feature .st-photo img{object-position:center}.st-feature .st-card-copy{padding:clamp(28px,4vw,58px);justify-content:center}.st-feature .st-card-copy p{font-size:20px!important;margin-top:20px}.st-feature .st-card-bottom{margin-top:8px;justify-content:flex-start;gap:20px}.st-btn{display:inline-flex;justify-content:center;align-items:center;min-height:51px;padding:13px 24px;border:0;background:var(--st-water);color:#fff;font:400 18px/1.3 Arial,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer}.st-btn:hover{background:var(--st-navy);color:white}.st-feature .st-btn{background:var(--st-gold);color:#202945!important}.st-feature .st-btn:is(:hover,:focus-visible){background:var(--st-navy);color:#fff!important}
+.st-more{text-align:center;margin-top:52px}.st-more button{background:transparent;border:2px solid var(--st-navy);color:var(--st-navy)}.st-more button:hover,.st-more button:focus-visible{background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}.st-empty{padding:35px 0}.st-status{margin:0 0 22px!important;color:#596276;font-size:16px!important}.st-archive{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--st-oat);padding:clamp(30px,4vw,48px);margin-top:64px}.st-archive h3{margin-bottom:8px}.st-archive p{max-width:660px}.st-archive a{color:var(--st-red);font-weight:700;text-underline-offset:4px}.st-archive-links{display:flex;flex-direction:column;gap:12px}
+.st-action{position:relative;background:var(--st-red);color:#fff;padding:clamp(48px,6vw,76px) 0}.st-action:before{content:"";position:absolute;top:-22px;left:0;right:0;height:23px;background:var(--st-red);clip-path:polygon(0 100%,100% 0,100% 100%);pointer-events:none}.st-action .st-wrap{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:35px}.st-action .st-eyebrow{color:var(--st-gold)}.st-action p{color:white;margin-bottom:20px}.st-action .st-btn{background:var(--st-gold);color:#202945!important}.st-action .st-btn:is(:hover,:focus-visible){background:var(--st-navy);color:#fff!important}
+@media(max-width:950px){.st-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.st-feature .st-photo{min-height:330px}.st-feature{grid-template-columns:1fr 1fr}.st-filter{align-items:flex-start}.st-search{max-width:none}}
+@media(max-width:700px){.st-wrap{width:calc(100% - 40px)}.st-hero .st-wrap,.st-feature,.st-action .st-wrap,.st-archive{grid-template-columns:1fr}.st-grid{grid-template-columns:1fr;row-gap:35px}.st-feature .st-photo{aspect-ratio:4/3;min-height:0}.st-feature .st-card-copy{padding:26px 24px}.st-filter{gap:16px}.st-filters{gap:6px}.st-filter-choice{font-size:15px;padding:10px 12px}.st-search{flex-basis:100%;max-width:none}.st-feed{padding-bottom:60px}.st-archive{margin-top:42px;gap:16px}.st-action:before{top:-13px;height:14px}}
+@media(prefers-reduced-motion:reduce){.st-photo img{transition:none}}
+</style></head><body><a href="#main" style="position:absolute;left:-9999px;top:10px;z-index:1200;background:white;color:#202945;padding:12px" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">Skip to content</a><header aria-label="Denver Rescue Mission site navigation"></header><main class="st" id="main">
+<section class="st-hero" aria-labelledby="st-title"><div class="st-wrap"><div><span class="st-eyebrow">Stories / The Lives Behind the Mission</span><h1 id="st-title">Every journey has a <span style="color:#62b1bd">story</span>.</h1></div><p>Meet the people finding hope, rebuilding their lives and walking alongside one another. Every story reminds us what it means to end homelessness, one life at a time.</p></div></section>
+<section class="st-feed" id="explore-stories" aria-label="Explore stories"><div class="st-wrap"><div class="st-filter" id="st-filter" hidden><div class="st-filters" role="group" aria-label="Filter stories"><button type="button" class="st-filter-choice" data-filter="all" aria-pressed="true">All Stories</button><button type="button" class="st-filter-choice" data-filter="changed" aria-pressed="false">Changed Lives</button><button type="button" class="st-filter-choice" data-filter="community" aria-pressed="false">Community in Action</button><button type="button" class="st-filter-choice" data-filter="voices" aria-pressed="false">The Mission in My Words</button></div><div class="st-search"><label for="st-search" class="st-sr">Search stories</label><input id="st-search" type="search" placeholder="Search stories…" autocomplete="off"></div></div>
+<p class="st-status" id="st-status" role="status" hidden></p><div class="st-grid" id="st-grid">
+<article class="st-story st-feature" data-category="changed" data-keywords="Cai Recovery, housing, Bridge Program Stories of Changed Lives"><a class="st-photo" href="https://denverrescuemission.org/building-my-purpose/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/06/2607_DRM_CLN_CD_DSC6393.webp" alt="Cai at home" loading="eager" decoding="async" fetchpriority="high"></a><div class="st-card-copy"><span class="st-eyebrow">Featured story / Stories of Changed Lives</span><h2><a href="https://denverrescuemission.org/building-my-purpose/">Building My Purpose</a></h2><p>Cai’s journey toward recovery, purpose and a peaceful home.</p><div class="st-card-bottom"><a class="st-btn" href="https://denverrescuemission.org/building-my-purpose/" aria-label="Read story: Building My Purpose">Read Cai’s story</a><time datetime="2026-07-01">July 2026</time></div></div></article>
+<article class="st-story" data-category="changed" data-keywords="Abel Recovery, readiness, New Life Program Stories of Changed Lives"><a class="st-photo" href="https://denverrescuemission.org/dignity-restored/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/09/DRM_Oct-Blog_Abel-Colfax-Marathon.webp" alt="Abel wearing a marathon medal" loading="lazy" decoding="async"></a><div class="st-card-copy"><span class="st-eyebrow">Stories of Changed Lives</span><h3><a href="https://denverrescuemission.org/dignity-restored/">Dignity Restored</a></h3><p>Abel found renewed purpose, employment and connection with his family through the New Life Program.</p><div class="st-card-bottom"><a class="st-read" href="https://denverrescuemission.org/dignity-restored/" aria-label="Read story: Dignity Restored">Read story <span aria-hidden="true">↗</span></a><time datetime="2026-10-01">October 2026</time></div></div></article>
+<article class="st-story" data-category="changed" data-keywords="Kat Families, housing, Bridge Program Stories of Changed Lives"><a class="st-photo" href="https://denverrescuemission.org/the-hidden-reality-of-working-families/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/07/2608_DRM_CLN_DSC7399.webp" alt="Kat embracing her daughter" loading="lazy" decoding="async"></a><div class="st-card-copy"><span class="st-eyebrow">Stories of Changed Lives</span><h3><a href="https://denverrescuemission.org/the-hidden-reality-of-working-families/">The Hidden Reality of Working Families</a></h3><p>Kat’s experience shows how difficult it can be for working families to find stable housing.</p><div class="st-card-bottom"><a class="st-read" href="https://denverrescuemission.org/the-hidden-reality-of-working-families/" aria-label="Read story: The Hidden Reality of Working Families">Read story <span aria-hidden="true">↗</span></a><time datetime="2026-08-01">August 2026</time></div></div></article>
+<article class="st-story" data-category="changed" data-keywords="Mira Dignity, housing, complex case management Stories of Changed Lives"><a class="st-photo" href="https://denverrescuemission.org/no-longer-invisible/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/05/2606_DRM_CLN_DSC4643.webp" alt="Mira and a member of her support team" loading="lazy" decoding="async"></a><div class="st-card-copy"><span class="st-eyebrow">Stories of Changed Lives</span><h3><a href="https://denverrescuemission.org/no-longer-invisible/">No Longer Invisible</a></h3><p>Mira finds connection, understanding and a safe place to call home.</p><div class="st-card-bottom"><a class="st-read" href="https://denverrescuemission.org/no-longer-invisible/" aria-label="Read story: No Longer Invisible">Read story <span aria-hidden="true">↗</span></a><time datetime="2026-06-01">June 2026</time></div></div></article>
+<article class="st-story" data-category="changed" data-keywords="Vince and Sean Readiness, housing, vehicle donations Stories of Changed Lives"><a class="st-photo" href="https://denverrescuemission.org/the-road-to-stability/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/08/2609_DRM_CLN_Vince_CD_0110.webp" alt="Vince, a New Life Program graduate" loading="lazy" decoding="async"></a><div class="st-card-copy"><span class="st-eyebrow">Stories of Changed Lives</span><h3><a href="https://denverrescuemission.org/the-road-to-stability/">The Road to Stability</a></h3><p>Two program graduates share what reliable transportation has made possible in their lives.</p><div class="st-card-bottom"><a class="st-read" href="https://denverrescuemission.org/the-road-to-stability/" aria-label="Read story: The Road to Stability">Read story <span aria-hidden="true">↗</span></a><time datetime="2026-09-01">September 2026</time></div></div></article>
+<article class="st-story" data-category="changed" data-keywords="Maddix and his family Prevention, family stability Stories of Changed Lives"><a class="st-photo" href="https://denverrescuemission.org/preventing-homelessness-one-family-at-a-time/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/04/2605_DRM_CLN_05.webp" alt="Maddix and his family outdoors" loading="lazy" decoding="async"></a><div class="st-card-copy"><span class="st-eyebrow">Stories of Changed Lives</span><h3><a href="https://denverrescuemission.org/preventing-homelessness-one-family-at-a-time/">Preventing Homelessness, One Family at a Time</a></h3><p>A family navigating a medical crisis receives support to remain in their home.</p><div class="st-card-bottom"><a class="st-read" href="https://denverrescuemission.org/preventing-homelessness-one-family-at-a-time/" aria-label="Read story: Preventing Homelessness, One Family at a Time">Read story <span aria-hidden="true">↗</span></a><time datetime="2026-05-01">May 2026</time></div></div></article>
+<article class="st-story" data-category="changed" data-keywords="Keshia Families, housing, readiness Stories of Changed Lives"><a class="st-photo" href="https://denverrescuemission.org/a-mothers-motivation/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/03/2604_DRM_CLN_DSC2514_v2.png" alt="Keshia with her children" loading="lazy" decoding="async"></a><div class="st-card-copy"><span class="st-eyebrow">Stories of Changed Lives</span><h3><a href="https://denverrescuemission.org/a-mothers-motivation/">A Mother's Motivation</a></h3><p>A mother works toward a stable future for her children with support at The Crossing.</p><div class="st-card-bottom"><a class="st-read" href="https://denverrescuemission.org/a-mothers-motivation/" aria-label="Read story: A Mother's Motivation">Read story <span aria-hidden="true">↗</span></a><time datetime="2026-04-01">April 2026</time></div></div></article>
+<article class="st-story" data-category="community" data-keywords="Meals and dignity Dignity, food services Community in Action" data-extra><a class="st-photo" href="https://denverrescuemission.org/a-place-at-the-table/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/10/2611_Thanksgiving-Banquet-at-The-Crossing_2025_DSC8369.webp" alt="A family sharing a holiday meal at The Crossing" loading="lazy" decoding="async"></a><div class="st-card-copy"><span class="st-eyebrow">Community in Action</span><h3><a href="https://denverrescuemission.org/a-place-at-the-table/">A Place at the Table</a></h3><p>A meal offers more than nourishment: it can build trust, routine and connection.</p><div class="st-card-bottom"><a class="st-read" href="https://denverrescuemission.org/a-place-at-the-table/" aria-label="Read story: A Place at the Table">Read story <span aria-hidden="true">↗</span></a><time datetime="2026-11-01">November 2026</time></div></div></article>
+<article class="st-story" data-category="community" data-keywords="Christmas at the Mission Christmas, community, volunteers Community in Action" data-extra><a class="st-photo" href="https://denverrescuemission.org/christmas-is-brighter-because-of-you/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/11/2612_Bridge-Holiday-Party-2025_DSC9258.webp" alt="A young person decorating cookies at a holiday gathering" loading="lazy" decoding="async"></a><div class="st-card-copy"><span class="st-eyebrow">Community in Action</span><h3><a href="https://denverrescuemission.org/christmas-is-brighter-because-of-you/">Christmas is Brighter Because of You</a></h3><p>Families, guests and volunteers share moments of joy and belonging during the holidays.</p><div class="st-card-bottom"><a class="st-read" href="https://denverrescuemission.org/christmas-is-brighter-because-of-you/" aria-label="Read story: Christmas is Brighter Because of You">Read story <span aria-hidden="true">↗</span></a><time datetime="2026-11-28">November 2026</time></div></div></article>
+<article class="st-story" data-category="voices" data-keywords="Jacob Staff, faith, community care The Mission in My Words" data-extra><a class="st-photo" href="https://denverrescuemission.org/the-mission-in-my-words-jacob-kutsira/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/11/2612_DRM_CLN_MIMW_Jacob.webp" alt="Jacob Kutsira" loading="lazy" decoding="async"></a><div class="st-card-copy"><span class="st-eyebrow">The Mission in My Words</span><h3><a href="https://denverrescuemission.org/the-mission-in-my-words-jacob-kutsira/">The Mission in My Words: Jacob Kutsira</a></h3><p>The Mission’s Senior Director of Chaplaincy and Community Care reflects on serving neighbors.</p><div class="st-card-bottom"><a class="st-read" href="https://denverrescuemission.org/the-mission-in-my-words-jacob-kutsira/" aria-label="Read story: The Mission in My Words: Jacob Kutsira">Read story <span aria-hidden="true">↗</span></a><time datetime="2026-11-28">November 2026</time></div></div></article>
+<article class="st-story" data-category="voices" data-keywords="Laura Volunteering, donors, corporate partners The Mission in My Words" data-extra><a class="st-photo" href="https://denverrescuemission.org/the-mission-in-my-words-laura-mendez/" tabindex="-1" aria-hidden="true"><img src="https://denverrescuemission.org/wp-content/uploads/2026/10/2611_DRM_CLN_MIMW.webp" alt="Laura Mendez and fellow volunteers at the Turkey Toss" loading="lazy" decoding="async"></a><div class="st-card-copy"><span class="st-eyebrow">The Mission in My Words</span><h3><a href="https://denverrescuemission.org/the-mission-in-my-words-laura-mendez/">The Mission in My Words: Laura Mendez</a></h3><p>Laura shares why giving and volunteering alongside her colleagues matter to her.</p><div class="st-card-bottom"><a class="st-read" href="https://denverrescuemission.org/the-mission-in-my-words-laura-mendez/" aria-label="Read story: The Mission in My Words: Laura Mendez">Read story <span aria-hidden="true">↗</span></a><time datetime="2026-11-01">November 2026</time></div></div></article>
+</div><p class="st-empty" id="st-empty" hidden>No stories match your search. Try a different name or topic.</p><div class="st-more" id="st-more" hidden><button type="button" class="st-btn">Explore More Stories</button></div>
+<aside class="st-archive"><div><span class="st-eyebrow">Keep exploring</span><h3>There’s more to the Mission.</h3><p>Explore our full story archive, along with announcements, events and updates from across our community.</p></div><div class="st-archive-links"><a href="https://denverrescuemission.org/category/stories-of-changed-lives/">Explore all changed lives stories <span aria-hidden="true">↗</span></a><a href="https://denverrescuemission.org/blog/">News, events and the full archive <span aria-hidden="true">↗</span></a></div></aside></div></section>
+<section class="st-action"><div class="st-wrap"><div><span class="st-eyebrow">Be part of the next story</span><h2>Every life matters.</h2></div><div><p>Help neighbors find the care, connection and opportunities they need to move forward.</p><a class="st-btn" href="ways-to-give.html">Explore Ways to Give</a></div></div></section></main>
+<section class="subscribe" id="subscribe" aria-labelledby="st-subscribe-title"><div class="wrap"><div class="subscribe-copy"><span class="eyebrow">NEWS &amp; STORIES</span><h2 id="st-subscribe-title">Stay connected.</h2><p>Together, we can end homelessness, one life at a time. Sign up for emails from Denver Rescue Mission to receive our newsletter, stories of changed lives, and updates from across our community.</p></div><form aria-label="Email newsletter signup" onsubmit="event.preventDefault()"><div class="fields"><label>First Name<input name="first_name" autocomplete="given-name" required></label><label>Last Name<input name="last_name" autocomplete="family-name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div><button type="submit">Subscribe</button></form></div></section>
+<script src="assets/navigation.js" defer></script><script>
+(function(){
+const cards=Array.from(document.querySelectorAll('.st-story')),buttons=Array.from(document.querySelectorAll('[data-filter]')),input=document.getElementById('st-search'),more=document.getElementById('st-more'),status=document.getElementById('st-status'),empty=document.getElementById('st-empty');let category='all',limit=7;
+function render(){const query=input.value.trim().toLowerCase();const matches=cards.filter(card=>(category==='all'||card.dataset.category===category)&&(!query||((card.textContent+' '+card.dataset.keywords).toLowerCase().includes(query))));const visible=matches.slice(0,limit);cards.forEach(card=>{card.hidden=!visible.includes(card)});buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));status.textContent='Showing '+visible.length+' of '+matches.length+' stories';status.hidden=category==='all'&&!query;empty.hidden=matches.length>0;more.hidden=matches.length<=limit;}
+buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;limit=7;render()}));input.addEventListener('input',()=>{limit=7;render()});more.querySelector('button').addEventListener('click',()=>{limit+=6;render()});document.getElementById('st-filter').hidden=false;render();
+})();
+</script></body></html>

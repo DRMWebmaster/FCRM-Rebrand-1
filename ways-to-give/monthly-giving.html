@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Give Monthly | Denver Rescue Mission</title>
+<meta name="description" content="Join Pathways of Hope, Denver Rescue Mission’s monthly giving community, and help neighbors experiencing homelessness throughout the year.">
+<style data-merged-from="assets/site-overrides.css">
+:root{--drm-navy:#202945;--drm-water:#62b1bd;--drm-burgundy:#862633;--drm-placeholder:#666666;--drm-white:#ffffff}
+/* Shared prototype refinements. Link from HTML after any page-specific styles. */
+a.btn[href],button.btn,.button-primary{transition:background-color .2s ease,color .2s ease}
+button[style*="#62b1bd"],a[style*="#62b1bd"]{color:#fff}
+img[src*="placehold.co"]{background:#666666;object-fit:cover}
+
+/* DRM Rebrand 1.1 — brand color foundation (applies where linked after page styles) */
+:root{
+ --drm-red:#862633;
+ --drm-blueberry:#202945;--drm-blueberry-medium:#535A6D;--drm-blueberry-light:#A5A5B1;
+ --drm-water:#62B1BD;--drm-water-medium:#94C5CC;--drm-water-light:#CCE1E4;
+ --drm-banana:#FFC845;--drm-banana-medium:#F8D378;--drm-banana-light:#FCE9C1;
+ --drm-oatmeal:#D7D2CB;--drm-oatmeal-medium:#E3DFDA;--drm-oatmeal-light:#F3F1EF;
+ --drm-pumpkin:#F68A32;--drm-pumpkin-medium:#FEAF6C;--drm-pumpkin-light:#FFDCBE;
+ --drm-bell-pepper:#648C1C;--drm-bell-pepper-medium:#92AC63;--drm-bell-pepper-light:#CFDAB8;
+ --drm-apple:#D8292F;--drm-apple-medium:#ED7567;--drm-apple-light:#FDC4BB;
+ --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:#fff;
+}
+/* Blueberry-led strategy cards; no multicolored category coding. */
+.strategy-tab,.strategy-card,.strategy-tile{--strategy-color:var(--drm-blueberry)}
+.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:white}
+/* Consistent high-contrast CTA behavior, respecting existing visual variants. */
+a.btn:not(.outline):not(.light):not(.white),button.btn:not(.outline):not(.light):not(.white){
+ background:var(--drm-water);border-color:var(--drm-water);color:white;
+}
+a.btn:not(.outline):not(.light):not(.white):hover,button.btn:not(.outline):not(.light):not(.white):hover{
+ background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:white;
+}
+a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
+
+/* v1.1 visual hierarchy: keep Blueberry predominant, add warm neutrals and selective Banana. */
+:root{--paper:var(--drm-oatmeal-light);--cream:var(--drm-oatmeal-light);--fog:var(--drm-oatmeal-light);--gray:var(--drm-oatmeal-light);--yellow:var(--drm-banana);--gold:var(--drm-banana)}
+/* A bright accent on dark fields; yellow always uses Blueberry text. */
+.section.navy .eyebrow,.continuum .eyebrow,.hero .eyebrow,.band .eyebrow,
+.story .eyebrow,.final .eyebrow,.bridge .eyebrow{color:var(--drm-banana)}
+/* Give the homepage a softer, warmer rhythm without replacing the hero. */
+.section.fog,.intro,.chapter.tinted,.faq,.programs:not(.story){background-color:var(--drm-oatmeal-light)}
+/* Unify core strategies in Blueberry, including selected cards. */
+.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:white}
+.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:white}
+.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:white}
+.strategy-tab:hover{background:var(--drm-blueberry-medium);color:white}
+/* White text on dark feature blocks, Blueberry text on yellow. */
+.band[style*="background"] .eyebrow{color:inherit}
+.drm-banana-highlight{background:var(--drm-banana);color:var(--drm-blueberry)}
+.drm-banana-highlight :is(h1,h2,h3,p,span){color:var(--drm-blueberry)}
+/* Restrict strong DRM Red to intentionally chosen components rather than strategy coding. */
+.program-card:nth-child(2n),.program-card,.action-card{border-top-color:var(--drm-water)}
+/* Accessible keyboard indication, motion reduced for people who request it. */
+:where(a,button,summary):focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
+
+/* Shared heading system for the DRM redesign (December 2026).
+   One editorial scale across pages. WordPress/Kadence implementation reference:
+   Hero / H1 72px max; Section / H2 52px max; Subsection / H3 30px max;
+   Detail / H4 24px max. Use semantic elements rather than size-only headings.
+   Specificity below intentionally beats legacy inline page stylesheet rules. */
+:root{
+  --drm-body-size:20px;
+  --drm-h1-size:clamp(42px,5.4vw,72px);
+  --drm-h2-size:clamp(32px,4vw,52px);
+  --drm-h3-size:clamp(24px,2.5vw,30px);
+  --drm-h4-size:clamp(20px,2vw,24px);
+  --drm-heading-leading:1.1;
+  --drm-heading-tracking:-.04em;
+}
+body :is(main,section,article) p:not(.note):not(.prototype-label):not(.eyebrow):not(.tag):not(.chip):not(.drm-vision-copy){
+  font-size:var(--drm-body-size);
+  line-height:1.6;
+}
+body h1,body .hero h1,body .mv-hero h1{
+  font-size:var(--drm-h1-size)!important;
+  line-height:1.06!important;
+  letter-spacing:var(--drm-heading-tracking);
+}
+body h2,
+body .section h2,
+body .band h2,
+body .drm-involved-header h2,
+body .drm-stories-carousel__top h2,
+body #strategy-stories-concept .ss-heading h2,
+body #strategies-fullwidth-v2 .fw-heading h2,
+body .mv-section h2{
+  font-size:var(--drm-h2-size)!important;
+  line-height:var(--drm-heading-leading)!important;
+  letter-spacing:var(--drm-heading-tracking);
+}
+body h3,
+body .section h3,
+body .mv-principle h3{
+  font-size:var(--drm-h3-size)!important;
+  line-height:1.18!important;
+  letter-spacing:-.03em;
+}
+body h4{font-size:var(--drm-h4-size)!important;line-height:1.2!important;letter-spacing:-.025em}
+/* Intentional component roles: smaller text in dense cards and forms. */
+body .subscription-section h2,
+body .subscribe h2,
+body .subgrid h2{
+  font-size:clamp(30px,3.2vw,42px)!important;
+  line-height:1.14!important;
+}
+body .drm-portrait-card h3,
+body .drm-involved-body h3,
+body .program-card h3,
+body #strategy-stories-concept .ss-card h3{
+  font-size:clamp(22px,2vw,28px)!important;
+  line-height:1.17!important;
+}
+body #strategy-stories-concept .ss-feature h3,
+body #strategies-fullwidth-v2 .fw-panel h3,
+body .strategy-copy h3{
+  font-size:clamp(28px,3vw,38px)!important;
+  line-height:1.14!important;
+}
+/* The homepage vision is a distinct display statement, not a section heading. */
+body :is(.vision,.vision-statement) :is(h1,h2,h3,p){
+  font-size:clamp(23px,2.6vw,30px)!important;
+}
+@media(max-width:640px){
+  body :is(main,section,article) p:not(.note):not(.prototype-label):not(.eyebrow):not(.tag):not(.chip){line-height:1.55}
+}
+
+/* Readable pre-heading labels across all prototypes (formerly ~11–13px). */
+body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-size:clamp(15px,1.25vw,17px) !important;line-height:1.45;letter-spacing:.11em;}
+
+/* Homepage vision: independent editable font size, rather than inherited body text. */
+.drm-vision-statement .drm-vision-copy{font-size:2.5em!important;line-height:1.38;}
+/* Site-wide normal-weight button labels; leave navigation links and body links alone. */
+:is(a,button,input[type="submit"],input[type="button"]).btn,
+:is(a,button).button,
+:is(a,button).button-primary,
+:is(a,button).cta-button,
+:is(a,button).drm-nav-donate,
+:is(a,button).drm-nav-toggle,
+button[type="submit"],input[type="submit"],input[type="button"]{font-weight:400!important;text-transform:uppercase!important;}
+/* Remove decorative arrow pseudo-elements from CTA/button designs. */
+:is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::after,
+:is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::before{content:none!important;}
+
+/* Eyebrow labels: regular weight throughout the redesign. */
+body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-weight:400!important;}
+
+/* Subscribe footer colors: Burgundy on homepage; Blueberry on interior pages. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:#202945!important;}
+body.drm-homepage section:is(.subscribe,.subscription-section){background-color:#862633!important;}
+
+/* Button-like actions beyond the shared .btn classes. */
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important;}
+
+
+/* 2026-12 sitewide typography: 18px body baseline and normal-weight action buttons.
+   Target links styled as CTAs too; selectors intentionally exclude tiny icon-only controls. */
+body{font-size:18px}
+body :is(a,button,input)[class*="btn"],
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body :is(a,button).drm-nav-donate,
+body :is(a,button).fw-panel-link,
+body :is(a,button).ip-button,
+body :is(a,button).drm-support-cta,
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important}
+/* 18px is the base for text-bearing CTA buttons. Preserve compact icon/menu
+   controls and the narrow support drawer at their designed sizes. */
+body :is(a,button).btn,
+body :is(a,button).button,
+body :is(a,button).button-primary,
+body :is(a,button).cta-button,
+body :is(a,button).drm-water-btn,
+body :is(a,button).fw-panel-link,
+body :is(a,button).ip-button,
+body :is(a,button).drm-nav-donate,
+body button[type="submit"],
+body input[type="submit"],
+body input[type="button"]{font-size:18px!important;line-height:1.3}
+
+
+/* Link colors by surface: apply the matching drm-links-on-* class to a section or container.
+   Applies only to text links, not CTA/buttons, menus, or linked image/logo tiles.
+   Reuse these surface classes across the redesigned pages.
+   Water blue #62B1BD: white. White and light blue: DRM red.
+   Blueberry #202945: banana yellow. */
+:where(.drm-links-on-water,.drm-links-on-white,.drm-links-on-light-blue,.drm-links-on-blueberry)
+  a:not([class*="btn"]):not([class*="button"]):not([class*="cta"]):not([class*="nav"]):not([class*="logo"]):not([class*="tile"]):not([class*="card"]) {
+  color:var(--drm-surface-link-color)!important;
+}
+.drm-links-on-water{--drm-surface-link-color:#FFFFFF}
+.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:#862633}
+.drm-links-on-blueberry{--drm-surface-link-color:#FFC845}
+
+/* Unified interior newsletter signup — What We Do reference.
+   Home page intentionally excluded. Works with legacy and current section names.
+   This is presentation only; it does not imply a connected subscription service. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
+  background:#202945!important;color:#fff!important;padding:58px 0 62px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
+  display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)!important;
+  gap:54px!important;align-items:center!important;
+  width:min(1200px,calc(100% - 48px))!important;max-width:1200px!important;margin-inline:auto!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.eyebrow,.kicker,.gi-eyebrow,.ce-eyebrow,.vol-eyebrow,.ip-eyebrow,.drm-stay-connected-eyebrow){
+  color:#b5e3e9!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
+  margin-bottom:10px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) h2{
+  color:#fff!important;font-size:clamp(29px,3.2vw,42px)!important;
+  line-height:1.14!important;max-width:580px;margin:0 0 14px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) p{
+  color:#fff!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) form{
+  display:block!important;min-width:0;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:15px 12px!important;margin:0 0 17px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields) > :last-child{
+  grid-column:1/-1!important;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form) > label:nth-of-type(3){
+  grid-column:1/-1;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form) > button{
+  justify-self:start;grid-column:1/-1;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label{
+  display:block!important;color:#fff!important;font-size:14px!important;font-weight:700!important;
+  line-height:1.5;margin:0!important;min-width:0;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input{
+  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:52px!important;background:#fff!important;color:#202945!important;
+  border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;
+  font:inherit!important;margin:8px 0 0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
+  background:#62B1BD!important;border:0!important;border-radius:0!important;color:#fff!important;
+  min-height:50px!important;padding:13px 36px!important;font-size:18px!important;line-height:1.3!important;
+  font-weight:400!important;text-transform:uppercase!important;cursor:pointer!important;margin:0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input:focus-visible{
+  outline:3px solid #62b1bd!important;outline-offset:2px;
+}
+@media(max-width:800px){
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
+  padding:42px 0!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
+  grid-template-columns:1fr!important;gap:25px!important;
+ }
+}
+@media(max-width:460px){
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.gi-form,.ip-subscribe-form,.drm-stay-connected-fields){
+  grid-template-columns:1fr!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields) > :last-child{
+  grid-column:auto!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
+  width:100%;
+ }
+}
+
+
+/* Sitewide eyebrow typography — standard hero/section eyebrow labels.
+   Keep color contextual (dark/light backgrounds use their existing palette).
+   Do not apply to chapter numbering, form labels, or compact UI metadata. */
+body :is(
+  .eyebrow,
+  .kicker,
+  .drm-hero-kicker,
+  [class*="-eyebrow"],
+  [class*="__eyebrow"]
+){
+  font-size:16px!important;
+  font-weight:400!important;
+  letter-spacing:.13em!important;
+  line-height:1.4!important;
+  text-transform:uppercase!important;
+}
+
+/* Legacy page markup normalized by navigation.js; the homepage keeps its own layout. */
+body:not(.drm-homepage) section.drm-stay-connected{background:#202945!important;color:#fff!important}
+body.drm-homepage section.drm-stay-connected{background:#862633!important;color:#fff!important}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:#b5e3e9!important}
+body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:#fff!important;color:#202945!important;border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px 12px!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > :nth-child(3){grid-column:1/-1!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{grid-column:1/-1!important;justify-self:start}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-preview-note{display:none!important}
+@media(max-width:460px){body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{grid-template-columns:1fr!important}body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{width:100%!important}}
+
+/* Outlined CTA hover/focus standard. Applies only to button variants, not carousel controls or plain links. */
+body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+body .st-more button:is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+
+/* Hero Banana actions: preserve dark labels even where legacy button rules apply white text. */
+body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:#202945!important}
+
+/* Mandatory jagged top divider for every newsletter / Stay Connected block.
+   Reuse the shared mountain silhouette; retain the homepage's Burgundy color. */
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:#202945}
+body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:#862633}
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{
+ content:""!important;display:block!important;position:absolute!important;left:0;right:0;top:-25px!important;bottom:auto;width:100%;height:26px!important;background:var(--drm-subscribe-divider)!important;border:0!important;border-radius:0!important;transform:none!important;pointer-events:none;z-index:1;
+ clip-path:polygon(0 75%,12% 33%,23% 68%,38% 0,51% 65%,65% 19%,78% 63%,90% 26%,100% 75%,100% 100%,0 100%)!important;
+}
+@media(max-width:700px){body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{top:-15px!important;height:16px!important}}
+
+</style>
+<style>
+:root{--poh-navy:#202945;--poh-water:#62B1BD;--poh-red:#862633;--poh-gold:#FFC845;--poh-oat:#F3F1EF}
+*{box-sizing:border-box}body{margin:0;background:white;color:var(--poh-navy);font:18px/1.65 Arial,Helvetica,sans-serif}
+.poh h1,.poh h2,.poh h3{margin:0;line-height:1.1;letter-spacing:-.035em}
+.poh h1{font-size:clamp(42px,5.6vw,72px)}.poh h2{font-size:clamp(32px,4vw,52px)}.poh h3{font-size:clamp(23px,2.5vw,30px)}
+.poh p{margin:0}.poh h2+p,.poh h3+p{margin-top:20px}.poh .eyebrow{display:block;margin:0 0 16px;color:var(--poh-red);font-weight:400;text-transform:uppercase;letter-spacing:.13em}
+.poh-wrap{width:min(1170px,calc(100% - 64px));margin-inline:auto}.poh-wide{width:min(1280px,calc(100% - 64px));margin-inline:auto}
+.poh-section{padding:clamp(70px,8vw,108px) 0;scroll-margin-top:120px}
+.poh .btn{display:inline-flex;min-height:52px;align-items:center;justify-content:center;padding:13px 26px;border:0;background:var(--poh-water);color:#fff;font:400 18px/1.3 Arial,sans-serif;text-decoration:none;text-transform:uppercase;text-align:center}
+.poh .btn:hover{background:var(--poh-navy);color:white}.poh .btn.poh-gold{background:var(--poh-gold);border-color:var(--poh-gold);color:#202945!important}.poh .btn.poh-gold:hover{background:#ffe29b;color:var(--poh-navy)}
+.poh a:focus-visible{outline:3px solid var(--poh-red);outline-offset:4px}.poh-hero a:focus-visible,.poh-join a:focus-visible{outline-color:var(--poh-gold)}
+.poh-hero{display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:var(--poh-navy);color:white;overflow:hidden}
+.poh-hero__photo{position:relative;min-height:620px}.poh-hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:14% center}
+.poh-hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--poh-navy) 0%,rgba(32,41,69,.38) 11%,transparent 24%);pointer-events:none}
+.poh-hero__copy{position:relative;align-self:center;z-index:1;padding:clamp(60px,7vw,110px) max(5vw,calc((100vw - 1170px)/2)) clamp(60px,7vw,110px) 3vw}
+.poh-hero .eyebrow{color:var(--poh-gold)}.poh-hero p{font-size:20px;line-height:1.55;max-width:580px;margin:22px 0 28px;color:white}
+.poh-hero__actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.poh-hero__actions .poh-member-link{color:#fff!important;font-size:16px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}.poh-hero__actions .poh-member-link:hover{color:var(--poh-gold)!important}
+.poh-why{background:var(--poh-oat);padding:clamp(64px,7vw,96px) 0}
+.poh-why__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.poh-why__intro p{max-width:540px;line-height:1.65}
+.poh-why__reasons article{padding:0 0 22px 23px;border-left:4px solid var(--poh-water)}
+.poh-why__reasons article+article{margin-top:22px}
+.poh-why__reasons article:nth-child(2){border-color:var(--poh-red)}
+.poh-why__reasons article:nth-child(3){border-color:var(--poh-gold);padding-bottom:0}
+.poh-why__reasons h3{font-size:clamp(21px,2.1vw,27px)!important;line-height:1.2!important}
+.poh-why__reasons h3+p{margin-top:9px;line-height:1.55}
+@media(max-width:760px){.poh-why__grid{grid-template-columns:1fr;gap:35px}}
+.poh-impact__intro{text-align:center;max-width:810px;margin:0 auto 42px}.poh-impact__intro p{color:#48546b;line-height:1.6}
+.poh-impact__grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none;padding:0;margin:0}
+.poh-impact__grid li{display:flex;flex:0 0 calc((100% - 48px)/5);min-width:0;box-sizing:border-box}
+.poh-impact__grid .poh-strategy-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:28px 20px 32px;background:var(--poh-navy);color:#fff;text-decoration:none;border-bottom:4px solid transparent;transition:background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.poh-impact__grid .poh-strategy-card:hover,.poh-impact__grid .poh-strategy-card:focus-visible{background:#303b5b;border-bottom-color:var(--poh-gold);transform:translateY(-4px);box-shadow:0 8px 20px rgba(32,41,69,.16)}
+.poh-impact__grid .poh-strategy-card:focus-visible{outline:3px solid var(--poh-water);outline-offset:3px}
+.poh-strategy-card__more{display:block;color:var(--poh-gold);font-size:15px;line-height:1.4;padding-top:20px;margin-top:auto}
+.poh-strategy-card:hover .poh-strategy-card__more,.poh-strategy-card:focus-visible .poh-strategy-card__more{text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.poh-impact__grid .poh-strategy-card{transition:none}.poh-impact__grid .poh-strategy-card:hover,.poh-impact__grid .poh-strategy-card:focus-visible{transform:none}}
+.poh-impact__grid img{display:block;width:76px;height:76px;object-fit:contain;margin-bottom:22px}
+.poh-impact__grid h3{color:var(--poh-gold);font-size:clamp(22px,2vw,27px)!important;line-height:1.2!important;letter-spacing:-.02em}
+.poh-impact__grid li p{color:white;font-size:16px!important;line-height:1.55;margin:14px 0 0}
+.poh-impact__action{display:flex;justify-content:center;margin-top:36px}
+.poh-updates{background:var(--poh-oat);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.poh-updates__photo{position:relative;min-height:460px}.poh-updates__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% center}
+.poh-updates__copy{padding:clamp(45px,6vw,90px) max(5vw,calc((100vw - 1170px)/2)) clamp(45px,6vw,90px) 5vw;align-self:center}
+.poh-updates__copy ul{padding-left:22px;margin:24px 0 0}.poh-updates__copy li{margin:12px 0;padding-left:7px}.poh-updates__copy li::marker{color:var(--poh-red)}
+.poh-join{background:var(--poh-red);color:white;padding:clamp(62px,7vw,92px) 0}.poh-join__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:40px;align-items:center}.poh-join p{max-width:760px;color:white}.poh-join .btn{justify-self:end}
+.poh-contact__grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;max-width:960px}
+.poh-contact img{display:block;width:100%;max-width:200px;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:center}
+.poh-contact__copy p{max-width:680px}.poh-contact__actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 25px;margin-top:25px}.poh-phone{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.subscribe .wrap{margin-inline:auto}.subscribe .eyebrow{display:block}.subscribe h2{letter-spacing:-.035em}
+@media(max-width:1060px){.poh-impact__grid li{flex-basis:calc((100% - 24px)/3)}.poh-hero,.poh-hero__photo{min-height:540px}}
+@media(max-width:760px){.poh-wrap,.poh-wide{width:calc(100% - 40px)}.poh-hero,.poh-updates,.poh-join__grid,.poh-contact__grid{grid-template-columns:1fr}.poh-hero{min-height:0}.poh-hero__copy{grid-row:1;padding:60px 20px 40px}.poh-hero__photo{grid-row:2;min-height:0;aspect-ratio:16/10}.poh-hero__photo::after{background:linear-gradient(180deg,var(--poh-navy) 0%,rgba(32,41,69,.38) 10%,transparent 28%)}.poh-join .btn{justify-self:start}.poh-updates__photo{min-height:0;aspect-ratio:16/10}.poh-updates__copy{padding:50px 20px 62px}.poh-contact img{max-width:160px}.poh-contact__grid{gap:28px}}
+@media(min-width:541px) and (max-width:760px){.poh-impact__grid li{flex-basis:calc((100% - 12px)/2)}}
+@media(max-width:540px){.poh-impact__grid li{flex-basis:100%}.poh-impact__grid .poh-strategy-card{padding:24px}.poh-impact__grid img{width:64px;height:64px;margin-bottom:15px}.poh-hero__actions{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<a href="#main" style="position:absolute;left:-9999px;top:10px;z-index:1200;background:white;color:#202945;padding:12px" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">Skip to content</a>
+<header aria-label="Denver Rescue Mission site navigation"></header>
+<main id="main" class="poh">
+<!-- Source: https://denverrescuemission.org/ways-to-give/give-monthly/ -->
+<section class="poh-hero" aria-labelledby="poh-title">
+<div class="poh-hero__photo"><img src="../assets/monthly-giving-hero.webp" alt="A man carrying a bag with the Denver skyline in the background" loading="eager" decoding="async" fetchpriority="high"></div>
+<div class="poh-hero__copy"><span class="eyebrow">PATHWAYS OF HOPE / MONTHLY GIVING</span><h1 id="poh-title">Help change lives, <span style="color:#62b1bd">month</span> after <span style="color:#62b1bd">month</span>.</h1><p>Homelessness isn’t resolved in a day. As a Pathways of Hope monthly donor, your dependable support helps meet urgent needs today and sustain the care neighbors need to build a more stable future.</p><div class="poh-hero__actions"><a class="btn poh-gold" href="https://denverrescuemission.org/ways-to-give/give-monthly/?campaignid=187305&amp;checkout=drm-poh&amp;showform=true">Join Pathways of Hope</a><a class="poh-member-link" href="https://pathways.denverrescuemission.org/">Already a Member? <span aria-hidden="true">↗</span></a></div></div>
+</section>
+<section class="poh-why" aria-labelledby="poh-why-title"><div class="poh-wrap poh-why__grid">
+<div class="poh-why__intro"><span class="eyebrow">Why Give Monthly?</span><h2 id="poh-why-title">Lasting change takes more than a moment.</h2><p>A warm meal or a safe place to sleep can be the beginning of someone’s journey. Monthly giving helps the Mission be there for what comes next, too.</p></div>
+<div class="poh-why__reasons">
+<article><h3>Be there in every season.</h3><p>Needs don’t end when the holidays are over. Your monthly gift provides dependable support throughout the year.</p></article>
+<article><h3>Help make lasting change possible.</h3><p>Consistent generosity helps us plan ahead and sustain the programs, services and relationships that support neighbors over time.</p></article>
+<article><h3>Be part of the journey.</h3><p>Join a community of monthly donors who share a commitment to ending homelessness, and stay connected through regular updates and stories.</p></article>
+</div></div></section>
+<section class="poh-section poh-impact drm-links-on-white" aria-labelledby="poh-impact-title"><div class="poh-wide"><div class="poh-impact__intro"><span class="eyebrow">Your Monthly Impact</span><h2 id="poh-impact-title">Your monthly gift makes more possible.</h2><p>From preventing homelessness to helping neighbors find stable housing, your ongoing generosity supports five connected strategies that meet people at their unique points of need.</p></div>
+<ul class="poh-impact__grid">
+<li><a class="poh-strategy-card" href="../strategies/prevention.html"><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0004_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Prevention</h3><p>Help families facing housing instability stay in their homes before homelessness begins.</p><span class="poh-strategy-card__more">Learn more <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="poh-strategy-card" href="../strategies/dignity.html"><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0003_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Dignity</h3><p>Help meet immediate needs through meals, shelter, clothing and personal hygiene, with compassion and respect.</p><span class="poh-strategy-card__more">Learn more <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="poh-strategy-card" href="../strategies/recovery.html"><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0002_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Recovery</h3><p>Support neighbors pursuing addiction recovery, healing and personal growth through services such as Christian counseling.</p><span class="poh-strategy-card__more">Learn more <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="poh-strategy-card" href="../strategies/readiness.html"><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0001_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Readiness</h3><p>Help neighbors build employment and life skills, confidence and relationships for what comes next.</p><span class="poh-strategy-card__more">Learn more <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="poh-strategy-card" href="../strategies/housing.html"><img src="../assets/core-strategy-icons/2611_DRM_5-Strategies_white_0000_Vector-Smart-Object.png" alt="" width="80" height="80" loading="lazy" decoding="async"><h3>Housing</h3><p>Support neighbors as they find and work toward maintaining stable housing.</p><span class="poh-strategy-card__more">Learn more <span aria-hidden="true">↗</span></span></a></li>
+</ul>
+<div class="poh-impact__action"><a class="btn poh-gold" href="https://denverrescuemission.org/ways-to-give/give-monthly/?campaignid=187305&amp;checkout=drm-poh&amp;showform=true">Join Pathways of Hope</a></div>
+</div></section>
+<section class="poh-updates" aria-labelledby="poh-updates-title"><div class="poh-updates__photo"><img src="https://denverrescuemission.org/wp-content/uploads/2019/05/POH_Know-the-Difference_LP_9B9A1150.webp" alt="A volunteer connecting with a guest during a meal" loading="lazy" decoding="async"></div><div class="poh-updates__copy"><span class="eyebrow">Your Pathways of Hope Community</span><h2 id="poh-updates-title">See the difference you make.</h2><p>As a member of Pathways of Hope, you’ll receive regular updates that connect your generosity to the people and work you support:</p><ul><li>Stories of neighbors whose lives are changing</li><li>Progress across the Mission’s programs and services</li><li>Ways your monthly support makes a difference in our community</li></ul></div></section>
+<section class="poh-join" aria-labelledby="poh-join-title"><div class="poh-wrap poh-join__grid"><div><h2 id="poh-join-title">Make hope a monthly commitment.</h2><p>Choose a monthly gift that works for you and join a community committed to ending homelessness, one life at a time. Together, we can be there for our neighbors today, tomorrow and throughout the year.</p></div><a class="btn poh-gold" href="https://denverrescuemission.org/ways-to-give/give-monthly/?campaignid=187305&amp;checkout=drm-poh&amp;showform=true">Join Pathways of Hope</a></div></section>
+<section class="poh-section poh-contact drm-links-on-white" aria-labelledby="poh-contact-title"><div class="poh-wrap poh-contact__grid"><img src="https://denverrescuemission.org/wp-content/uploads/2021/12/meet-our-development-team-25.webp" alt="Iris Abraham" width="750" height="600" loading="lazy" decoding="async"><div class="poh-contact__copy"><span class="eyebrow">Monthly Donor Support</span><h2 id="poh-contact-title">Have questions?</h2><p>Iris Abraham is your contact at the Mission for help with monthly donations, changing your gift amount or accessing your online donor account.</p><div class="poh-contact__actions"><a class="btn" href="https://pathways.denverrescuemission.org/contact/">Contact Iris</a><span>Or call <a class="poh-phone" href="tel:+13033312910">303.331.2910</a></span></div></div></div></section>
+</main>
+<section class="subscribe"><div class="wrap subgrid"><div><div class="eyebrow">News & Stories</div><h2>Stay connected.</h2><p>Together, we can end homelessness, one life at a time. Sign up for emails from Denver Rescue Mission to receive our newsletter, stories of changed lives, and updates from across our community.</p></div><form onsubmit="event.preventDefault()"><div class="fields"><label>First Name<input name="first_name" autocomplete="given-name" required></label><label>Last Name<input name="last_name" autocomplete="family-name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div><button>Subscribe</button></form></div></section>
+<script src="../assets/navigation.js" defer></script>
+</body>
+</html>

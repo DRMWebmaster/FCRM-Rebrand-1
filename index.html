@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Homepage | Denver Rescue Mission — Design Concept</title><meta content="Design concept for Denver Rescue Mission: Homepage" name="description"/><style>
+:root{--navy:#202945;--blue:#62B1BD;--fog:#F3F1EF;--ink:#23304b;--pale:#e8f5f6;--white:#fff;--muted:#536477;--yellow:#FFC845}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65;background:#fff}a{color:inherit}button{font:inherit;cursor:pointer}.container{width:min(1170px,calc(100% - 48px));margin:auto}.flag{background:#f7c66c;color:#1a273d;text-align:center;font-size:11px;font-weight:800;padding:6px;letter-spacing:.08em}.utility{background:var(--navy);color:white;padding:7px 0;font-size:12px}.utility .container{display:flex;gap:22px;justify-content:flex-end}.utility a{text-decoration:none}.header{position:relative;z-index:4;background:#fff;border-bottom:1px solid #dce5e7}.head-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:94px}.logo{text-decoration:none;display:flex;align-items:center;font-weight:900;font-size:20px;line-height:1.02;letter-spacing:-.055em}.logo-mark{background:var(--navy);color:var(--blue);font-size:36px;width:54px;height:54px;display:grid;place-items:center;margin-right:12px}.logo small{display:block;font-size:9px;letter-spacing:.06em;margin-top:6px}.menu{display:flex;align-items:center;gap:23px}.menu a{font-weight:750;text-decoration:none;font-size:13px}.nav-cta{background:var(--navy);color:white;padding:12px 16px}.crumb{padding:15px 0;font-size:12px;color:#647483}.crumb a{color:var(--navy)}.hero{background:var(--navy);color:white;position:relative;overflow:hidden;padding:104px 0 112px}.hero:after{content:'';position:absolute;width:440px;height:440px;background:rgba(98,177,189,.12);border-radius:50%;right:-120px;top:-120px}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:74px;position:relative;z-index:1}.eyebrow{text-transform:uppercase;font-weight:850;letter-spacing:.18em;font-size:12px;color:var(--blue);margin-bottom:20px}.hero h1{font-size:clamp(43px,5.9vw,83px);line-height:1.03;letter-spacing:-.058em;margin:0 0 24px}.hero p{font-size:19px;max-width:625px;color:#dce9eb;line-height:1.65}.hero-art{aspect-ratio:4/4.1;overflow:hidden;border-radius:8px 8px 85px 8px;position:relative;background:#96b6bf}.hero-art img{width:100%;height:100%;object-fit:cover}.hero-art .art-caption{position:absolute;bottom:0;left:0;right:0;padding:12px 18px;background:rgba(32,41,69,.83);font-size:11px;color:white}.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-block;padding:13px 21px;font-weight:800;font-size:13px;text-decoration:none;border:2px solid var(--navy);background:var(--navy);color:white;transition:.2s}.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}.btn.light{background:transparent;color:var(--navy)}.btn.white{background:transparent;color:white;border-color:white}.btn:hover,.tile:hover{transform:translateY(-3px)}.section{padding:92px 0}.section.compact{padding:68px 0}.section.fog{background:var(--fog)}
+.section.pale{background:var(--pale)}.section.navy{background:var(--navy);color:white}.section h2{font-size:clamp(30px,4vw,52px);line-height:1.08;letter-spacing:-.045em;margin:0 0 24px}.section h3{font-size:23px;line-height:1.22;margin:15px 0}.lede{font-size:20px;line-height:1.65}.muted{color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:74px;align-items:center}.split img{width:100%;height:460px;object-fit:cover;border-radius:3px 70px 3px 3px}.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:850;color:#3a8797}.underline{width:65px;height:5px;background:var(--blue);margin:26px 0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}.card{background:#fff;padding:32px;border:1px solid #a5a5b1;min-height:250px;border-top:5px solid var(--blue)}.card .number{font-size:12px;letter-spacing:.14em;color:#397988;font-weight:850}.card p{color:#556277}.card a{font-weight:850;color:#202945}.continuum{background:var(--navy);color:#fff}.contin-header{display:block;width:100%}.contin-header>div{width:100%}.contin-header p{max-width:none;width:100%;color:#d0e2e7}.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:32px}.tile{background:#2b3654;border-right:1px solid #4d6075;text-decoration:none;padding:28px 19px;min-height:205px;display:flex;flex-direction:column;justify-content:center;gap:14px;transition:.2s}.tile.active{background:var(--blue);color:var(--navy)}.tiles .tile:first-child{border-left:1px solid #4d6075}.tile .sym{font-size:32px;font-weight:400;display:block;width:100%;text-align:center}.tile span:last-child{font-size:12px;opacity:.83;text-align:right;margin-top:auto}.tile strong{font-size:32px;line-height:1.2;text-align:center}.band{padding:67px 0;background:var(--blue);color:var(--navy)}.band-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:64px}.band h2{font-size:clamp(34px,4.5vw,59px);margin:0;line-height:1.06;letter-spacing:-.045em}.program-links{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:30px}.program-link{padding:23px;border:1px solid #d7e3e5;text-decoration:none;background:white;display:flex;justify-content:space-between;font-weight:800}.program-link:hover{background:var(--pale)}.statements{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.chip{padding:8px 11px;font-size:12px;background:#e9f3f4;color:var(--navy);font-weight:800}.faq details{border-bottom:1px solid #cfdadc;padding:18px 0}.faq summary{cursor:pointer;font-size:18px;font-weight:800}.faq details p{color:#5f6a76}.footer{background:#17213b;color:white;padding:44px 0;font-size:13px}.footer a{color:var(--blue)}.footgrid{display:flex;justify-content:space-between;gap:24px}.note{font-size:12px;color:#6a7780;padding-top:15px}.nav-toggle{display:none}.skip{position:absolute;left:-10000px}.skip:focus{left:10px;top:10px;background:white;z-index:100;padding:12px}.aside-tag{color:#3c8b9a;font-size:12px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}@media(max-width:960px){.menu{gap:11px}.menu a{font-size:11px}.hero-grid,.split{gap:32px}.tiles{grid-template-columns:repeat(3,1fr)}.tile{border-bottom:1px solid #4d6075}.grid3{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.container{width:min(100% - 32px,1170px)}.head-inner{flex-wrap:wrap;min-height:75px}.menu{order:3;width:100%;overflow-x:auto;padding-bottom:12px}.menu a{white-space:nowrap}.logo{font-size:16px}.logo-mark{height:42px;width:42px;font-size:27px}.hero{padding:62px 0}.hero-grid,.split,.band-grid{grid-template-columns:1fr}.hero-art{max-height:360px}.section{padding:60px 0}.grid3,.program-links{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.tile{min-height:125px}.contin-header{display:block}.footgrid{display:block}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Official supplied logo: original aspect ratio, no reconstructed mark */
+.drm-live-header .drm-actual-logo{display:block;width:101px;height:90px;object-fit:contain;flex:none}
+@media(max-width:850px){.drm-live-header .drm-actual-logo{width:77px;height:auto}}
+
+
+/* DRM visual refinement — 2026-10 */
+:root{--burgundy:#862633}
+/* All water-blue button variants have white type */
+.btn.blue,.button.blue,.btn-water,.button-water,a.btn.blue,a.button.blue,.drm-water-btn,button.blue,.band .btn.blue{background:#62B1BD!important;border-color:#62B1BD!important;color:#fff!important}
+.btn.blue:hover,.drm-water-btn:hover{background:#438f9b!important;border-color:#438f9b!important;color:#fff!important}
+/* restrained burgundy in labels and editorial details */
+.section:not(.navy) .kicker,.section:not(.navy) .aside-tag{color:#862633}
+.section:not(.navy) .underline{background:#862633;width:44px;height:3px}
+.drm-live-header .drm-head-inner{max-width:1320px!important;min-height:96px!important;padding:12px 28px!important;gap:clamp(12px,1.2vw,24px)!important}
+.drm-live-header{box-shadow:none!important;border-bottom:1px solid #e4e5e7!important}
+.drm-live-header .drm-nav-panel{flex:1!important}
+.drm-live-header .drm-nav-panel-inner{justify-content:flex-start!important;gap:clamp(10px,1.4vw,24px)!important}
+.drm-live-header .drm-nav-panel-inner a{font-size:13px!important;font-weight:700!important;letter-spacing:0!important;color:#202945!important;min-height:48px!important;border-bottom:3px solid transparent;transition:border-color .15s,color .15s}
+.drm-live-header .drm-nav-panel-inner a:hover,.drm-live-header .drm-nav-panel-inner a:focus-visible{color:#202945!important;text-decoration:none!important;border-bottom-color:#862633}
+.drm-live-header .drm-head-actions{gap:8px!important}
+.drm-live-header .drm-head-action{border-radius:0!important;padding:12px 13px!important;letter-spacing:.01em!important;text-transform:none!important;font-size:12px!important;font-weight:750!important}
+.drm-live-header .drm-head-action.drm-donate{background:#862633!important;border-color:#862633!important;color:#fff!important}
+.drm-live-header .drm-head-action.drm-donate:hover{background:#6b1c28!important}
+.drm-live-header .drm-head-action:not(.drm-donate){background:white!important;color:#202945!important;border-color:#c8ced4!important}
+.drm-live-header .drm-head-action:not(.drm-donate):hover{border-color:#62B1BD!important;background:#f3f1ef!important}
+.drm-live-header .drm-actual-logo{height:82px!important;width:auto!important;max-width:95px!important}
+/* The desktop navigation becomes a clean compact menu on narrow screens. */
+@media(max-width:1150px){.drm-live-header .drm-head-inner{flex-wrap:wrap}.drm-live-header .drm-nav-panel{order:3;flex:0 0 100%!important}.drm-live-header .drm-nav-panel-inner{justify-content:center!important}}
+@media(max-width:650px){.drm-live-header .drm-head-inner{padding:12px 16px!important}.drm-live-header .drm-actual-logo{height:60px!important;width:auto!important}.drm-live-header .drm-head-action{padding:9px 7px!important;font-size:10px!important}.drm-live-header .drm-nav-panel-inner a{font-size:11px!important;min-height:36px!important}}
+/* Neutral placeholder images instead of pale blue blocks */
+img[src*="placehold.co"]{background:#666!important}
+.grid3 .card .program-card-image{background:#666!important}
+
+/* Homepage newsletter footer signup */
+.subscription-section{padding:58px 0 62px}
+.subscribe-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,0.8fr);align-items:center;gap:54px}
+.subscription-section .eyebrow{color:#b5e3e9;letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:700;margin-bottom:10px}
+.subscription-section h2{max-width:580px;margin:0 0 14px;font-size:clamp(29px,3.2vw,42px);line-height:1.14;color:#fff}
+.subscription-section .subscribe-copy p{max-width:590px;color:#fff;opacity:.92;line-height:1.7;margin:0}
+.subscribe-form label{display:block;color:#fff;font-size:14px;font-weight:700;margin-bottom:9px}
+.subscribe-input-row{display:flex;gap:10px;align-items:stretch}
+.subscribe-input-row input{min-width:0;flex:1;background:#fff;color:#202945;border:1px solid #cbd5e1;border-radius:5px;padding:15px 16px;font:inherit;min-height:52px}
+.subscribe-input-row input:focus-visible{outline:3px solid #62b1bd;outline-offset:2px}
+.subscribe-input-row .btn.blue{color:#fff!important;background:#62b1bd!important;white-space:nowrap;border:0;cursor:pointer}
+.subscribe-note{font-size:12px;color:#fff;margin:10px 0 0;line-height:1.45;opacity:.85}
+@media(max-width:800px){.subscribe-layout{grid-template-columns:1fr;gap:25px}.subscription-section{padding:42px 0}}
+@media(max-width:460px){.subscribe-input-row{flex-direction:column}.subscribe-input-row .btn.blue{width:100%;text-align:center}}
+
+/* Legacy outlined button variants on this page. */
+body :is(a,button).btn:is(.white,.light):is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+</style><style>
+/* Shared header concept — matched to the current DRM site's action-first structure.
+   Official supplied Denver Rescue Mission logo is embedded within this standalone prototype. */
+.drm-live-header{position:relative;z-index:1200;background:#fff;color:#202945;font-family:Arial,Helvetica,sans-serif;box-shadow:0 2px 18px rgba(22,37,60,.08)}
+.drm-live-header *{box-sizing:border-box}
+.drm-live-header a{color:inherit;text-decoration:none}
+.drm-live-header .drm-head-inner{max-width:1280px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.drm-live-header .drm-official-wordmark{display:flex;align-items:center;gap:12px;min-width:0;max-width:285px;color:#202945}
+.drm-live-header .drm-brand-symbol{width:53px;height:53px;flex:0 0 auto;display:grid;place-items:center;border:2px solid #202945;position:relative;background:#fff}
+.drm-live-header .drm-brand-symbol svg{display:block;width:39px;height:39px}
+.drm-live-header .drm-brand-text{font-weight:900;font-size:18px;line-height:.99;letter-spacing:-.035em}
+.drm-live-header .drm-brand-text small{display:block;font-size:8px;line-height:1.35;font-weight:700;letter-spacing:.065em;margin-top:5px}
+.drm-live-header .drm-head-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
+.drm-live-header .drm-head-action{padding:13px 19px;border-radius:2px;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.07em;white-space:nowrap;border:2px solid #202945;transition:background .15s,color .15s}
+.drm-live-header .drm-head-action:hover{background:#F3F1EF}
+.drm-live-header .drm-head-action.drm-donate{background:#862633;color:#fff;border-color:#862633}
+.drm-live-header .drm-head-action.drm-donate:hover{background:#6b1c28}
+.drm-live-header .drm-nav-toggle{display:flex;align-items:center;gap:9px;font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.06em;border:0;background:transparent;color:#202945;padding:11px;cursor:pointer}
+.drm-live-header .drm-nav-toggle svg{width:25px;height:25px}
+.drm-live-header .drm-nav-panel{display:none;background:#202945;color:#fff;padding:18px 24px}
+.drm-live-header .drm-nav-panel.drm-open{display:block}
+.drm-live-header .drm-nav-panel-inner{max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:15px 34px;align-items:center}
+.drm-live-header .drm-nav-panel a{color:#fff;font-weight:700;font-size:14px;padding:8px 0}
+.drm-live-header .drm-nav-panel a:hover{text-decoration:underline;text-underline-offset:4px}
+.drm-live-header .drm-nav-toggle:focus-visible,.drm-live-header a:focus-visible{outline:3px solid #62B1BD;outline-offset:3px}
+@media(max-width:850px){.drm-live-header .drm-head-inner{gap:12px;padding:12px 16px;flex-wrap:wrap}.drm-live-header .drm-head-actions{order:3;width:100%;justify-content:space-between;gap:7px}.drm-live-header .drm-head-action{flex:1;text-align:center;font-size:10px;padding:10px 5px}.drm-live-header .drm-brand-text{font-size:16px}.drm-live-header .drm-brand-symbol{width:43px;height:43px}.drm-live-header .drm-brand-symbol svg{width:32px;height:32px}.drm-live-header .drm-nav-toggle{margin-left:auto}}
+</style><style>
+/* Single-row navigation revision: no utility strip or breadcrumbs. */
+.drm-live-header{position:relative;z-index:50;background:#fff;border-bottom:1px solid #e0e5e7;box-shadow:0 2px 12px rgba(32,41,69,.06)}
+.drm-live-header .drm-head-inner{max-width:1250px;margin:0 auto;padding:12px 26px;display:flex;align-items:center;gap:24px;justify-content:space-between;min-height:104px}
+.drm-live-header .drm-official-wordmark{display:flex;flex-shrink:0;align-items:center}
+.drm-live-header .drm-nav-panel{display:block!important;position:static!important;background:transparent!important;border:0!important;box-shadow:none!important;flex:1;min-width:0}
+.drm-live-header .drm-nav-panel-inner{display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(12px,1.5vw,24px);padding:0!important;margin:0!important;max-width:none!important}
+.drm-live-header .drm-nav-panel-inner a{display:inline-flex!important;align-items:center;min-height:42px;text-decoration:none;color:#202945;font-size:13px;font-weight:750;white-space:nowrap}
+.drm-live-header .drm-nav-panel-inner a:hover,.drm-live-header .drm-nav-panel-inner a:focus-visible{color:#257f90;text-decoration:underline;text-underline-offset:5px}
+.drm-live-header .drm-head-actions{display:flex!important;align-items:center;gap:10px;flex-shrink:0}
+.drm-live-header .drm-head-action{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:12px;font-weight:800;text-decoration:none;padding:10px 13px;border:1px solid #202945;color:#202945;background:#fff;line-height:1.2}
+.drm-live-header .drm-head-action.drm-donate{background:#202945;color:#fff}
+.drm-live-header .drm-nav-toggle{display:none!important}
+@media(max-width:1100px){.drm-live-header .drm-head-inner{flex-wrap:wrap;gap:8px 20px;min-height:0}.drm-live-header .drm-nav-panel{order:3;flex:0 0 100%}.drm-live-header .drm-nav-panel-inner{justify-content:flex-start}.drm-live-header .drm-head-actions{margin-left:auto}}
+@media(max-width:650px){.drm-live-header .drm-head-inner{padding:10px 16px;gap:8px}.drm-live-header .drm-actual-logo{width:65px!important;height:auto!important}.drm-live-header .drm-head-actions{gap:5px}.drm-live-header .drm-head-action{font-size:10px;padding:8px 7px}.drm-live-header .drm-nav-panel-inner{gap:7px 15px}.drm-live-header .drm-nav-panel-inner a{font-size:11px;min-height:33px}}
+</style><style>.breadcrumb,.breadcrumbs,nav[aria-label="Breadcrumb"],nav[aria-label="Breadcrumbs"]{display:none!important}</style>
+<style id="drm-placeholder-visibility-v3">
+/* Neutral photo placeholder standard. Image URL controls dimensions, background and text. */
+img[src*="placehold.co/"] {display:block;background-color:#666666!important;object-fit:cover;}
+.hero-art,.photo-panel,.story-image,.feature-image,.placeholder-image,.image-placeholder,.program-image,.program-photo,.story-photo,.hero-image {background-color:#666666;}
+</style>
+<style id="drm-placeholder-consistency-v5">
+/* #666 gray visible even if placehold.co cannot be reached. */
+img[src*="placehold.co/"]{display:block;background:#666666!important;color:#fff;object-fit:cover}
+[style*="placehold.co/"],.hero-art,.photo-panel,.story-image,.feature-image,.placeholder-image,.image-placeholder,.program-image,.program-photo,.story-photo,.hero-image,.dig-picture,.dig-feature-image{background-color:#666666!important}
+</style><style>
+.drm-vision-statement{background:#202945;padding:clamp(24px,3vw,44px) 22px;text-align:center;}
+.drm-vision-inner{max-width:1000px;margin:0 auto;}
+.drm-vision-kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#862633;font-weight:800;margin:0 0 22px;}
+.drm-vision-copy{font-size:clamp(1.32rem,2.64vw,2.28rem);line-height:1.38;letter-spacing:-.025em;color:#FFFFFF;font-weight:500;margin:0 auto;max-width:960px;}
+.drm-vision-copy strong{font-weight:750;}
+.drm-vision-copy em{font-style:italic;}
+.drm-vision-copy .drm-vision-accent{color:#62B1BD;}
+</style>
+<style>
+/* Homepage only: Get Involved feature */
+.drm-involved{background:#FFFFFF;padding:clamp(64px,7vw,100px) 0}
+.drm-involved-header{text-align:center;max-width:760px;margin:0 auto 38px}
+.drm-involved-header .eyebrow{color:#862633}
+.drm-involved-header h2{margin:0 0 16px;font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-.045em;color:#202945}
+.drm-involved-header p{font-size:18px;color:#202945;margin:0}
+.drm-involved-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.drm-involved-card{border:1px solid #a5a5b1;background:#202945;display:flex;flex-direction:column;min-width:0}
+.drm-involved-card img{width:100%;height:190px;object-fit:cover;object-position:center;display:block;background:#666666}
+.drm-involved-body{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
+.drm-involved-body h3{font-size:25px;color:#FFFFFF;letter-spacing:-.025em;line-height:1.17;margin:0 0 12px}
+.drm-involved-body p{color:#FFFFFF;margin:0 0 25px;flex:1;line-height:1.65}
+.drm-involved-body .btn{align-self:flex-start;background:#62B1BD!important;border-color:#62B1BD!important;color:#FFFFFF!important}
+.drm-involved-body .btn:hover{background:#438f9b!important;border-color:#438f9b!important;color:#FFFFFF!important}
+@media(max-width:860px){.drm-involved-grid{grid-template-columns:1fr;max-width:550px;margin:auto}}
+@media(max-width:700px){.drm-involved-card img{height:210px}}
+</style><style>/* Homepage hero: supplied production-style banner, not an overlaid wireframe */
+section.hero.hero-screenshot{padding:0!important;margin:0!important;display:block!important;background:#f3f1ef!important;overflow:hidden!important;min-height:0!important;}
+section.hero.hero-screenshot::before,section.hero.hero-screenshot::after{display:none!important;content:none!important;}
+section.hero.hero-screenshot .hero-screenshot-image{display:block!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:1903 / 780;object-fit:contain!important;margin:0!important;border:0!important;border-radius:0!important;}
+</style><style id="drm-newsletter-three-fields">
+.subscribe-fields{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px;margin-bottom:17px}
+.subscribe-field{min-width:0}
+.subscribe-field:last-child{grid-column:1/-1}
+.subscribe-field label{display:block;color:#fff;font-size:14px;font-weight:700;margin-bottom:8px}
+.subscribe-field input{width:100%;box-sizing:border-box;min-width:0;min-height:52px;padding:14px 16px;background:#fff;color:#202945;border:1px solid #cbd5e1;border-radius:5px;font:inherit}
+.subscribe-field input:focus-visible{outline:3px solid #62B1BD;outline-offset:2px}
+.subscribe-submit.btn.blue{display:inline-flex;justify-content:center;align-items:center;border:0;background:#62B1BD!important;color:#fff!important;cursor:pointer;min-height:50px;padding:13px 36px}
+@media(max-width:460px){.subscribe-fields{grid-template-columns:1fr}.subscribe-field:last-child{grid-column:auto}.subscribe-submit.btn.blue{width:100%}}
+</style>
+<style>/* Homepage vision font size: overrides shared stylesheet rule. */ body .drm-vision-statement .drm-vision-copy{font-size:1.73em!important;}
+.drm-vision-statement{background:#f3f1ef!important;border-top:0!important;margin-top:0!important;clip-path:none!important}
+.drm-vision-statement::before,.drm-vision-statement::after{content:none!important;display:none!important}
+.drm-vision-statement .drm-vision-copy{color:#333333!important}
+.drm-vision-copy strong,.drm-vision-copy .drm-vision-accent{color:#862633!important}</style></style><style data-merged-from="assets/site-overrides.css">
+:root{--drm-navy:#202945;--drm-water:#62b1bd;--drm-burgundy:#862633;--drm-placeholder:#666666;--drm-white:#ffffff}
+/* Shared prototype refinements. Link from HTML after any page-specific styles. */
+a.btn[href],button.btn,.button-primary{transition:background-color .2s ease,color .2s ease}
+button[style*="#62b1bd"],a[style*="#62b1bd"]{color:#fff}
+img[src*="placehold.co"]{background:#666666;object-fit:cover}
+
+/* DRM Rebrand 1.1 — brand color foundation (applies where linked after page styles) */
+:root{
+ --drm-red:#862633;
+ --drm-blueberry:#202945;--drm-blueberry-medium:#535A6D;--drm-blueberry-light:#A5A5B1;
+ --drm-water:#62B1BD;--drm-water-medium:#94C5CC;--drm-water-light:#CCE1E4;
+ --drm-banana:#FFC845;--drm-banana-medium:#F8D378;--drm-banana-light:#FCE9C1;
+ --drm-oatmeal:#D7D2CB;--drm-oatmeal-medium:#E3DFDA;--drm-oatmeal-light:#F3F1EF;
+ --drm-pumpkin:#F68A32;--drm-pumpkin-medium:#FEAF6C;--drm-pumpkin-light:#FFDCBE;
+ --drm-bell-pepper:#648C1C;--drm-bell-pepper-medium:#92AC63;--drm-bell-pepper-light:#CFDAB8;
+ --drm-apple:#D8292F;--drm-apple-medium:#ED7567;--drm-apple-light:#FDC4BB;
+ --drm-navy:var(--drm-blueberry);--drm-water-blue:var(--drm-water);--drm-white:#fff;
+}
+/* Blueberry-led strategy cards; no multicolored category coding. */
+.strategy-tab,.strategy-card,.strategy-tile{--strategy-color:var(--drm-blueberry)}
+.strategy-tab:hover,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry-medium);color:white}
+/* Consistent high-contrast CTA behavior, respecting existing visual variants. */
+a.btn:not(.outline):not(.light):not(.white),button.btn:not(.outline):not(.light):not(.white){
+ background:var(--drm-water);border-color:var(--drm-water);color:white;
+}
+a.btn:not(.outline):not(.light):not(.white):hover,button.btn:not(.outline):not(.light):not(.white):hover{
+ background:var(--drm-blueberry);border-color:var(--drm-blueberry);color:white;
+}
+a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
+
+/* v1.1 visual hierarchy: keep Blueberry predominant, add warm neutrals and selective Banana. */
+:root{--paper:var(--drm-oatmeal-light);--cream:var(--drm-oatmeal-light);--fog:var(--drm-oatmeal-light);--gray:var(--drm-oatmeal-light);--yellow:var(--drm-banana);--gold:var(--drm-banana)}
+/* A bright accent on dark fields; yellow always uses Blueberry text. */
+.section.navy .eyebrow,.continuum .eyebrow,.hero .eyebrow,.band .eyebrow,
+.story .eyebrow,.final .eyebrow,.bridge .eyebrow{color:var(--drm-banana)}
+/* Give the homepage a softer, warmer rhythm without replacing the hero. */
+.section.fog,.intro,.chapter.tinted,.faq,.programs:not(.story){background-color:var(--drm-oatmeal-light)}
+/* Unify core strategies in Blueberry, including selected cards. */
+.continuum .tile,.continuum .tile.active{background:var(--drm-blueberry);color:white}
+.continuum .tile:hover,.continuum .tile:focus-visible{background:var(--drm-blueberry-medium);color:white}
+.strategy-tab,.strategy-tab[aria-selected="true"]{background:var(--drm-blueberry);color:white}
+.strategy-tab:hover{background:var(--drm-blueberry-medium);color:white}
+/* White text on dark feature blocks, Blueberry text on yellow. */
+.band[style*="background"] .eyebrow{color:inherit}
+.drm-banana-highlight{background:var(--drm-banana);color:var(--drm-blueberry)}
+.drm-banana-highlight :is(h1,h2,h3,p,span){color:var(--drm-blueberry)}
+/* Restrict strong DRM Red to intentionally chosen components rather than strategy coding. */
+.program-card:nth-child(2n),.program-card,.action-card{border-top-color:var(--drm-water)}
+/* Accessible keyboard indication, motion reduced for people who request it. */
+:where(a,button,summary):focus-visible{outline:3px solid var(--drm-banana);outline-offset:3px}
+
+/* Shared heading system for the DRM redesign (December 2026).
+   One editorial scale across pages. WordPress/Kadence implementation reference:
+   Hero / H1 72px max; Section / H2 52px max; Subsection / H3 30px max;
+   Detail / H4 24px max. Use semantic elements rather than size-only headings.
+   Specificity below intentionally beats legacy inline page stylesheet rules. */
+:root{
+  --drm-body-size:20px;
+  --drm-h1-size:clamp(42px,5.4vw,72px);
+  --drm-h2-size:clamp(32px,4vw,52px);
+  --drm-h3-size:clamp(24px,2.5vw,30px);
+  --drm-h4-size:clamp(20px,2vw,24px);
+  --drm-heading-leading:1.1;
+  --drm-heading-tracking:-.04em;
+}
+body :is(main,section,article) p:not(.note):not(.prototype-label):not(.eyebrow):not(.tag):not(.chip):not(.drm-vision-copy){
+  font-size:var(--drm-body-size);
+  line-height:1.6;
+}
+body h1,body .hero h1,body .mv-hero h1{
+  font-size:var(--drm-h1-size)!important;
+  line-height:1.06!important;
+  letter-spacing:var(--drm-heading-tracking);
+}
+body h2,
+body .section h2,
+body .band h2,
+body .drm-involved-header h2,
+body .drm-stories-carousel__top h2,
+body #strategy-stories-concept .ss-heading h2,
+body #strategies-fullwidth-v2 .fw-heading h2,
+body .mv-section h2{
+  font-size:var(--drm-h2-size)!important;
+  line-height:var(--drm-heading-leading)!important;
+  letter-spacing:var(--drm-heading-tracking);
+}
+body h3,
+body .section h3,
+body .mv-principle h3{
+  font-size:var(--drm-h3-size)!important;
+  line-height:1.18!important;
+  letter-spacing:-.03em;
+}
+body h4{font-size:var(--drm-h4-size)!important;line-height:1.2!important;letter-spacing:-.025em}
+/* Intentional component roles: smaller text in dense cards and forms. */
+body .subscription-section h2,
+body .subscribe h2,
+body .subgrid h2{
+  font-size:clamp(30px,3.2vw,42px)!important;
+  line-height:1.14!important;
+}
+body .drm-portrait-card h3,
+body .drm-involved-body h3,
+body .program-card h3,
+body #strategy-stories-concept .ss-card h3{
+  font-size:clamp(22px,2vw,28px)!important;
+  line-height:1.17!important;
+}
+body #strategy-stories-concept .ss-feature h3,
+body #strategies-fullwidth-v2 .fw-panel h3,
+body .strategy-copy h3{
+  font-size:clamp(28px,3vw,38px)!important;
+  line-height:1.14!important;
+}
+/* The homepage vision is a distinct display statement, not a section heading. */
+body :is(.vision,.vision-statement) :is(h1,h2,h3,p){
+  font-size:clamp(23px,2.6vw,30px)!important;
+}
+@media(max-width:640px){
+  body :is(main,section,article) p:not(.note):not(.prototype-label):not(.eyebrow):not(.tag):not(.chip){line-height:1.55}
+}
+
+/* Readable pre-heading labels across all prototypes (formerly ~11–13px). */
+body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-size:clamp(15px,1.25vw,17px) !important;line-height:1.45;letter-spacing:.11em;}
+
+/* Homepage vision: independent editable font size, rather than inherited body text. */
+.drm-vision-statement .drm-vision-copy{font-size:2.5em!important;line-height:1.38;}
+/* Site-wide normal-weight button labels; leave navigation links and body links alone. */
+:is(a,button,input[type="submit"],input[type="button"]).btn,
+:is(a,button).button,
+:is(a,button).button-primary,
+:is(a,button).cta-button,
+:is(a,button).drm-nav-donate,
+:is(a,button).drm-nav-toggle,
+button[type="submit"],input[type="submit"],input[type="button"]{font-weight:400!important;text-transform:uppercase!important;}
+/* Remove decorative arrow pseudo-elements from CTA/button designs. */
+:is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::after,
+:is(.btn,.button,.button-primary,.cta-button,.drm-nav-donate)::before{content:none!important;}
+
+/* Eyebrow labels: regular weight throughout the redesign. */
+body :is(.eyebrow,.kicker,.chapter-number,.section-label){font-weight:400!important;}
+
+/* Subscribe footer colors: Burgundy on homepage; Blueberry on interior pages. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section){background-color:#202945!important;}
+body.drm-homepage section:is(.subscribe,.subscription-section){background-color:#862633!important;}
+
+/* Button-like actions beyond the shared .btn classes. */
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important;}
+
+
+/* 2026-12 sitewide typography: 18px body baseline and normal-weight action buttons.
+   Target links styled as CTAs too; selectors intentionally exclude tiny icon-only controls. */
+body{font-size:18px}
+body :is(a,button,input)[class*="btn"],
+body :is(a,button,input)[class*="button"],
+body :is(a,button,input)[class*="-cta"],
+body :is(a,button).drm-nav-donate,
+body :is(a,button).fw-panel-link,
+body :is(a,button).ip-button,
+body :is(a,button).drm-support-cta,
+body button,
+body input[type="submit"],
+body input[type="button"]{font-weight:400!important}
+/* 18px is the base for text-bearing CTA buttons. Preserve compact icon/menu
+   controls and the narrow support drawer at their designed sizes. */
+body :is(a,button).btn,
+body :is(a,button).button,
+body :is(a,button).button-primary,
+body :is(a,button).cta-button,
+body :is(a,button).drm-water-btn,
+body :is(a,button).fw-panel-link,
+body :is(a,button).ip-button,
+body :is(a,button).drm-nav-donate,
+body button[type="submit"],
+body input[type="submit"],
+body input[type="button"]{font-size:18px!important;line-height:1.3}
+
+
+/* Link colors by surface: apply the matching drm-links-on-* class to a section or container.
+   Applies only to text links, not CTA/buttons, menus, or linked image/logo tiles.
+   Reuse these surface classes across the redesigned pages.
+   Water blue #62B1BD: white. White and light blue: DRM red.
+   Blueberry #202945: banana yellow. */
+:where(.drm-links-on-water,.drm-links-on-white,.drm-links-on-light-blue,.drm-links-on-blueberry)
+  a:not([class*="btn"]):not([class*="button"]):not([class*="cta"]):not([class*="nav"]):not([class*="logo"]):not([class*="tile"]):not([class*="card"]) {
+  color:var(--drm-surface-link-color)!important;
+}
+.drm-links-on-water{--drm-surface-link-color:#FFFFFF}
+.drm-links-on-white,.drm-links-on-light-blue{--drm-surface-link-color:#862633}
+.drm-links-on-blueberry{--drm-surface-link-color:#FFC845}
+
+/* Unified interior newsletter signup — What We Do reference.
+   Home page intentionally excluded. Works with legacy and current section names.
+   This is presentation only; it does not imply a connected subscription service. */
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
+  background:#202945!important;color:#fff!important;padding:58px 0 62px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
+  display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)!important;
+  gap:54px!important;align-items:center!important;
+  width:min(1200px,calc(100% - 48px))!important;max-width:1200px!important;margin-inline:auto!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.eyebrow,.kicker,.gi-eyebrow,.ce-eyebrow,.vol-eyebrow,.ip-eyebrow,.drm-stay-connected-eyebrow){
+  color:#b5e3e9!important;letter-spacing:.13em!important;font-weight:400!important;text-transform:uppercase;
+  margin-bottom:10px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) h2{
+  color:#fff!important;font-size:clamp(29px,3.2vw,42px)!important;
+  line-height:1.14!important;max-width:580px;margin:0 0 14px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) p{
+  color:#fff!important;font-size:18px!important;line-height:1.7!important;opacity:.92;max-width:590px;margin:0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) form{
+  display:block!important;min-width:0;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:15px 12px!important;margin:0 0 17px!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields) > :last-child{
+  grid-column:1/-1!important;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form) > label:nth-of-type(3){
+  grid-column:1/-1;
+}
+body:not(.drm-homepage) section:is(.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.gi-form,.ip-subscribe-form) > button{
+  justify-self:start;grid-column:1/-1;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label{
+  display:block!important;color:#fff!important;font-size:14px!important;font-weight:700!important;
+  line-height:1.5;margin:0!important;min-width:0;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input{
+  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:52px!important;background:#fff!important;color:#202945!important;
+  border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;
+  font:inherit!important;margin:8px 0 0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
+  background:#62B1BD!important;border:0!important;border-radius:0!important;color:#fff!important;
+  min-height:50px!important;padding:13px 36px!important;font-size:18px!important;line-height:1.3!important;
+  font-weight:400!important;text-transform:uppercase!important;cursor:pointer!important;margin:0!important;
+}
+body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) label input:focus-visible{
+  outline:3px solid #62b1bd!important;outline-offset:2px;
+}
+@media(max-width:800px){
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected){
+  padding:42px 0!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) > :is(.container,.wrap,.wide,.ce-wide,.vol-wide,.gi-wide,.ip-wrap,.drm-stay-connected-inner){
+  grid-template-columns:1fr!important;gap:25px!important;
+ }
+}
+@media(max-width:460px){
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.gi-form,.ip-subscribe-form,.drm-stay-connected-fields){
+  grid-template-columns:1fr!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(.fields,.ce-fields,.vol-newsletter__fields,.subscribe-fields,.drm-stay-connected-fields) > :last-child{
+  grid-column:auto!important;
+ }
+ body:not(.drm-homepage) section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected) :is(button[type="submit"],button:not([type])){
+  width:100%;
+ }
+}
+
+
+/* Sitewide eyebrow typography — standard hero/section eyebrow labels.
+   Keep color contextual (dark/light backgrounds use their existing palette).
+   Do not apply to chapter numbering, form labels, or compact UI metadata. */
+body :is(
+  .eyebrow,
+  .kicker,
+  .drm-hero-kicker,
+  [class*="-eyebrow"],
+  [class*="__eyebrow"]
+){
+  font-size:16px!important;
+  font-weight:400!important;
+  letter-spacing:.13em!important;
+  line-height:1.4!important;
+  text-transform:uppercase!important;
+}
+
+/* Legacy page markup normalized by navigation.js; the homepage keeps its own layout. */
+body:not(.drm-homepage) section.drm-stay-connected{background:#202945!important;color:#fff!important}
+body.drm-homepage section.drm-stay-connected{background:#862633!important;color:#fff!important}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-eyebrow{display:block!important;font-size:clamp(15px,1.25vw,17px)!important;line-height:1.45;color:#b5e3e9!important}
+body:not(.drm-homepage) section.drm-stay-connected :is(label input,.subscribe-field input){box-sizing:border-box;display:block;width:100%!important;min-width:0!important;min-height:52px!important;background:#fff!important;color:#202945!important;border:1px solid #cbd5e1!important;border-radius:5px!important;padding:14px 16px!important;font:inherit!important;margin:8px 0 0!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px 12px!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > :nth-child(3){grid-column:1/-1!important}
+body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{grid-column:1/-1!important;justify-self:start}
+body:not(.drm-homepage) section.drm-stay-connected .drm-stay-connected-preview-note{display:none!important}
+@media(max-width:460px){body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields{grid-template-columns:1fr!important}body:not(.drm-homepage) section.drm-stay-connected form.drm-stay-connected-fields > button{width:100%!important}}
+
+/* Outlined CTA hover/focus standard. Applies only to button variants, not carousel controls or plain links. */
+body :is(a,button,input):is(.btn.outline,.button.outline,.button.secondary,.btn-outline,.gh-button--outline,.wg-button--outline,.vol-button--outline,.ip-button--outline,.drm-support-cta:not(.drm-support-give)):is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+body .st-more button:is(:hover,:focus-visible){background:#62b1bd!important;border-color:#62b1bd!important;color:#fff!important}
+
+/* Hero Banana actions: preserve dark labels even where legacy button rules apply white text. */
+body :is(.hero,.ce-hero,.vol-hero,.g-hero,.gh-hero,.wg-hero,.pr-hero,.ca-hero,.poh-hero,.gi-hero) :is(a,button):is(.button.gold,.ce-btn--gold,.vol-button--gold,.ch-btn--gold,.g-btn.g-gold,.wg-button--gold,.pr-btn--gold,.gi-button--yellow,.btn.ca-gold,.btn.poh-gold):not(:hover):not(:focus-visible){color:#202945!important}
+
+/* Mandatory jagged top divider for every newsletter / Stay Connected block.
+   Reuse the shared mountain silhouette; retain the homepage's Burgundy color. */
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){position:relative;overflow:visible;--drm-subscribe-divider:#202945}
+body.drm-homepage section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe){--drm-subscribe-divider:#862633}
+body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{
+ content:""!important;display:block!important;position:absolute!important;left:0;right:0;top:-25px!important;bottom:auto;width:100%;height:26px!important;background:var(--drm-subscribe-divider)!important;border:0!important;border-radius:0!important;transform:none!important;pointer-events:none;z-index:1;
+ clip-path:polygon(0 75%,12% 33%,23% 68%,38% 0,51% 65%,65% 19%,78% 63%,90% 26%,100% 75%,100% 100%,0 100%)!important;
+}
+@media(max-width:700px){body section:is(.subscribe,.subscription-section,.ce-news,.vol-newsletter,.news,.gi-signup,.ip-subscribe,.drm-stay-connected,.wg-subscribe,.ch-subscribe,.ca-subscribe)::before{top:-15px!important;height:16px!important}}
+
+</style>
+<style>
+/* Subtle branded texture behind the homepage participant story. */
+.drm-story-section{position:relative;isolation:isolate;background:#fff}
+.drm-story-section :is(h2,p){color:#ffffff!important}
+.drm-story-section .eyebrow{color:#FFC845!important}
+.drm-story-content{width:60%;max-width:1170px;margin-left:auto;margin-right:auto;padding-top:100px;padding-bottom:100px}
+@media(max-width:700px){.drm-story-content{width:calc(100% - 40px)}}
+
+/* Two-layer Kadence mountain SVG framing the story section. */
+.drm-story-mountain{position:absolute;left:0;width:100%;height:55px;pointer-events:none;z-index:2;color:#F3F1EF;overflow:hidden;line-height:0}
+.drm-story-mountain svg{display:block;width:100%;height:100%;fill:currentColor}
+.drm-story-mountain--top{top:0;transform:rotate(180deg);color:#FFFFFF}
+.drm-story-mountain--bottom{bottom:0;color:#F3F1EF}
+@media(max-width:700px){.drm-story-mountain{height:30px}}
+
+.drm-story-section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(32,41,69,.6),rgba(32,41,69,.6)),url("https://denverrescuemission.org/wp-content/uploads/2025/12/2512_DRM_Home_Impact-Stats_bg_03.webp");background-size:cover;background-position:50% 80%;background-repeat:no-repeat;opacity:1}
+</style><style>/* Shared 2026 Core Strategies icon treatment. Artwork is an image; strategy name remains selectable HTML text. */
+.core-icon-frame{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:88px;height:88px;padding:12px;background:#202945;border-radius:12px;vertical-align:middle}
+.core-strategy-icon{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:650px){.core-icon-frame{width:72px;height:72px;padding:10px}}
+</style><style id="strategy-stories-concept-css">
+/* Homepage story-first alternate strategy design; all selectors scoped. */
+#strategy-stories-concept{--ss-ink:#202945;--ss-wine:#862633;--ss-teal:#62B1BD;--ss-surface:#FFFFFF;--ss-line:#d9d5d1;background:#F3F1EF;color:var(--ss-ink);padding:clamp(68px,8vw,118px) 0}
+#strategy-stories-concept *{box-sizing:border-box}
+#strategy-stories-concept .ss-container{width:min(1240px,calc(100% - 48px));margin:auto}
+#strategy-stories-concept .ss-heading{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,.65fr);gap:clamp(25px,5vw,100px);align-items:end;margin-bottom:42px}
+#strategy-stories-concept .ss-eyebrow,#strategy-stories-concept .ss-kicker{display:block;font-size:14px;letter-spacing:.13em;text-transform:uppercase;color:var(--ss-wine);font-weight:400;line-height:1.45}
+#strategy-stories-concept .ss-heading h2{max-width:820px;font-size:clamp(34px,4.4vw,60px)!important;line-height:1.09!important;letter-spacing:-.045em;margin:17px 0 0}
+#strategy-stories-concept .ss-heading p{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#4f5668;margin:0}
+#strategy-stories-concept .ss-feature{display:grid;grid-template-columns:1.12fr .88fr;background:var(--ss-ink);color:#fff;min-height:450px;overflow:hidden}
+#strategy-stories-concept .ss-feature-media{position:relative;min-height:430px;background:#666}
+#strategy-stories-concept .ss-feature-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#strategy-stories-concept .ss-image-label{position:absolute;bottom:20px;left:20px;background:#202945;color:#fff;padding:7px 12px;font-size:12px}
+#strategy-stories-concept .ss-feature-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(30px,4.5vw,68px)}
+#strategy-stories-concept .ss-feature .ss-kicker{color:#FFC845}
+#strategy-stories-concept .ss-feature h3{font-size:clamp(29px,3.2vw,44px)!important;line-height:1.15!important;letter-spacing:-.035em;margin:17px 0}
+#strategy-stories-concept .ss-feature p{font-size:clamp(17px,1.45vw,20px)!important;line-height:1.55!important;margin:0 0 17px;color:#e4e9f0}
+#strategy-stories-concept .ss-sample{font-size:12px;line-height:1.5;color:#cbd4df;margin-bottom:24px}
+#strategy-stories-concept .ss-cta{display:inline-flex;gap:18px;align-items:center;background:var(--ss-teal);color:#fff;text-decoration:none;padding:13px 20px;text-transform:uppercase;font-size:14px;font-weight:800}
+#strategy-stories-concept .ss-cta:hover{background:#94C5CC}
+#strategy-stories-concept .ss-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+#strategy-stories-concept .ss-card{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);background:var(--ss-surface);min-height:270px;overflow:hidden}
+#strategy-stories-concept .ss-card-media{position:relative;min-height:270px;background:#666}
+#strategy-stories-concept .ss-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Frame the original Readiness photo from its leftmost edge. */
+#strategy-stories-concept .ss-card-media img.ss-readiness-photo{object-position:0% 50%}
+/* Keep the Housing portrait subject higher in the card crop. */
+#strategy-stories-concept .ss-card-media img.ss-housing-photo{object-position:50% 24%}
+#strategy-stories-concept .ss-card-copy{padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;align-items:flex-start}
+#strategy-stories-concept .ss-card h3{font-size:clamp(24px,2vw,31px)!important;line-height:1.18!important;letter-spacing:-.03em;margin:11px 0}
+#strategy-stories-concept .ss-card p{font-size:16px!important;line-height:1.5!important;color:#465066;margin:0 0 20px}
+#strategy-stories-concept .ss-card a{margin-top:auto;color:var(--ss-wine);text-decoration:underline;text-underline-offset:5px;font-size:14px;font-weight:800}
+/* Strategy identities are primary; human story titles are secondary. */
+#strategy-stories-concept .ss-feature-identity,#strategy-stories-concept .ss-card-identity{display:flex;align-items:center;gap:16px;width:100%;margin-bottom:23px}
+#strategy-stories-concept .ss-strategy-icon{display:grid;place-items:center;flex:0 0 78px;width:78px;height:78px;padding:11px;background:#202945;border:1px solid rgba(255,255,255,.22);border-radius:10px}
+#strategy-stories-concept .ss-strategy-icon img{display:block;width:100%;height:100%;object-fit:contain}
+#strategy-stories-concept .ss-feature-identity .ss-strategy-icon{width:94px;height:94px;flex-basis:94px;padding:13px;background:#364362;border-color:#62718f}
+#strategy-stories-concept .ss-strategy-title{font-size:clamp(28px,3.1vw,43px)!important;line-height:1.1!important;letter-spacing:-.035em!important;font-weight:900!important;margin:6px 0 0!important;color:#202945}
+#strategy-stories-concept .ss-feature .ss-strategy-title{font-size:clamp(36px,4.1vw,57px)!important;color:#fff}
+#strategy-stories-concept .ss-story-title{font-size:clamp(19px,1.65vw,25px)!important;line-height:1.27!important;font-weight:700!important;letter-spacing:-.015em!important;margin:0 0 16px!important;color:#39435b}
+#strategy-stories-concept .ss-feature .ss-story-title{font-size:clamp(22px,2.1vw,30px)!important;color:#e5edf2}
+#strategy-stories-concept .ss-card-identity{gap:12px;margin-bottom:20px}
+#strategy-stories-concept .ss-card-identity .ss-strategy-icon{width:58px;height:58px;flex-basis:58px;padding:8px;border-radius:8px}
+#strategy-stories-concept .ss-card .ss-strategy-title{font-size:clamp(26px,2.35vw,35px)!important}
+#strategy-stories-concept .ss-card .ss-kicker{font-size:12px!important}
+@media(max-width:680px){#strategy-stories-concept .ss-feature-identity .ss-strategy-icon{width:78px;height:78px;flex-basis:78px}#strategy-stories-concept .ss-feature .ss-strategy-title{font-size:40px!important}#strategy-stories-concept .ss-card-identity{align-items:center;gap:10px}#strategy-stories-concept .ss-card-identity .ss-strategy-icon{flex-basis:49px;width:49px;height:49px;padding:7px}#strategy-stories-concept .ss-card .ss-strategy-title{font-size:27px!important}#strategy-stories-concept .ss-card .ss-story-title{font-size:20px!important}}
+#strategy-stories-concept .ss-bottom{display:flex;align-items:center;justify-content:space-between;gap:22px;border-top:1px solid var(--ss-line);margin-top:32px;padding-top:23px}
+#strategy-stories-concept .ss-bottom p{font-size:13px!important;line-height:1.5!important;color:#657083;margin:0;max-width:640px}
+#strategy-stories-concept .ss-bottom a{font-size:14px;color:var(--ss-wine);font-weight:800;text-decoration:underline;text-underline-offset:5px}
+#strategy-stories-concept a:focus-visible{outline:3px solid #FFC845;outline-offset:4px}
+@media(max-width:1020px){#strategy-stories-concept .ss-card{grid-template-columns:1fr}#strategy-stories-concept .ss-card-media{min-height:220px}#strategy-stories-concept .ss-card-copy{min-height:260px}#strategy-stories-concept .ss-feature{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){#strategy-stories-concept{padding:70px 0}#strategy-stories-concept .ss-container{width:calc(100% - 36px)}#strategy-stories-concept .ss-heading{grid-template-columns:1fr;gap:20px;margin-bottom:28px}#strategy-stories-concept .ss-feature{grid-template-columns:1fr}#strategy-stories-concept .ss-feature-media{min-height:270px}#strategy-stories-concept .ss-feature-copy{padding:32px 24px 40px}#strategy-stories-concept .ss-cards{grid-template-columns:1fr;gap:18px;margin-top:18px}#strategy-stories-concept .ss-card{grid-template-columns:42% 58%;min-height:250px}#strategy-stories-concept .ss-card-media{min-height:250px}#strategy-stories-concept .ss-card-copy{min-height:0;padding:21px}#strategy-stories-concept .ss-card h3{font-size:24px!important}#strategy-stories-concept .ss-card p{font-size:15px!important}#strategy-stories-concept .ss-bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){#strategy-stories-concept .ss-card{grid-template-columns:1fr}#strategy-stories-concept .ss-card-media{min-height:210px}#strategy-stories-concept .ss-card-copy{padding:24px;min-height:220px}}
+</style><style id="drm-stories-carousel-css">
+/* Homepage: portrait-led stories carousel. Scoped to this section only. */
+.drm-stories-carousel{padding:clamp(74px,8vw,120px) 0!important;overflow:hidden}
+.drm-stories-carousel *{box-sizing:border-box}
+.drm-stories-carousel__wrap{width:min(1440px,calc(100% - 64px));margin:auto}
+.drm-stories-carousel__top{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:32px}
+.drm-stories-carousel__top h2{font-size:clamp(34px,4vw,57px)!important;line-height:1.1!important;letter-spacing:-.035em;margin:8px 0 15px}
+.drm-stories-carousel__intro{font-size:clamp(16px,1.35vw,19px)!important;max-width:650px;line-height:1.6!important;margin:0!important}
+.drm-stories-carousel__controls{display:flex;gap:10px;flex:none;padding-bottom:4px}
+.drm-stories-carousel__arrow{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:transparent;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.drm-stories-carousel__arrow:hover{background:#62B1BD;border-color:#62B1BD;color:#202945}
+.drm-stories-carousel__arrow:disabled{opacity:.35;cursor:default}
+.drm-stories-carousel__arrow:focus-visible,.drm-portrait-card a:focus-visible,.drm-stories-carousel__all:focus-visible{outline:3px solid #FFC845;outline-offset:4px}
+.drm-stories-carousel__viewport{overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.drm-stories-carousel__viewport::-webkit-scrollbar{display:none}
+.drm-stories-carousel__track{display:flex;gap:20px;align-items:stretch}
+.drm-portrait-card{flex:0 0 calc((100% - 80px)/5);min-width:0;aspect-ratio:.67;min-height:390px;scroll-snap-align:start;position:relative;overflow:hidden;background:#3c4765}
+.drm-portrait-card a{display:block;width:100%;height:100%;position:relative;color:#fff;text-decoration:none}
+.drm-portrait-card__photo{position:absolute;inset:0;background:linear-gradient(130deg,#637187,#283653);overflow:hidden}
+.drm-portrait-card__photo img{display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 28%;opacity:0;transition:transform .5s ease,opacity .3s ease}
+.drm-portrait-card__photo img.is-loaded{opacity:1}
+.drm-portrait-card:hover .drm-portrait-card__photo img{transform:scale(1.04)}
+.drm-portrait-card__initial{position:absolute;left:24px;top:22px;font-size:14px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.4}
+.drm-portrait-card__overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding:clamp(16px,1.7vw,26px);background:linear-gradient(to bottom,rgba(18,25,43,.08) 15%,rgba(18,25,43,.3) 48%,rgba(18,25,43,.96) 100%)}
+.drm-portrait-card__person{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:#FFC845;font-weight:800;margin-bottom:10px}
+.drm-portrait-card__date{font-weight:400;letter-spacing:.06em;color:#e5e7ef;margin-left:7px}
+.drm-portrait-card h3{font-size:clamp(20px,1.75vw,28px)!important;line-height:1.1!important;letter-spacing:-.03em;margin:0 0 12px!important;color:#fff!important}
+.drm-portrait-card p{font-size:13px!important;line-height:1.45!important;margin:0 0 15px!important;color:#f1f3f7!important}
+.drm-portrait-card__read{display:inline-block;font-size:14px;font-weight:800;color:#fff;text-decoration:underline;text-decoration-color:#62B1BD;text-decoration-thickness:2px;text-underline-offset:6px}
+.drm-stories-carousel__bottom{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:22px}
+.drm-stories-carousel__hint{font-size:13px!important;color:#e9edf4!important;opacity:.85;margin:0!important}
+.drm-stories-carousel__all{color:#fff!important;font-size:15px;font-weight:800;text-decoration:underline;text-decoration-color:#FFC845;text-underline-offset:5px}
+@media(max-width:1199px){.drm-portrait-card{flex-basis:calc((100% - 40px)/3);aspect-ratio:.75}.drm-portrait-card h3{font-size:clamp(23px,2.6vw,32px)!important}.drm-portrait-card p{font-size:15px!important}}
+@media(max-width:940px){.drm-portrait-card{flex-basis:calc((100% - 20px)/2);aspect-ratio:.75}}
+@media(max-width:640px){.drm-stories-carousel__wrap{width:calc(100% - 36px)}.drm-stories-carousel__top{align-items:start;gap:18px}.drm-stories-carousel__controls{align-self:end}.drm-stories-carousel__arrow{width:40px;height:40px;font-size:22px}.drm-portrait-card{flex-basis:86%;aspect-ratio:.72;min-height:390px}.drm-portrait-card__overlay{padding:25px}.drm-stories-carousel__bottom{align-items:flex-start;flex-direction:column;gap:12px}}
+@media(prefers-reduced-motion:reduce){.drm-stories-carousel__viewport{scroll-behavior:auto}.drm-portrait-card__photo img{transition:none}}
+</style><style id="drm-home-new-hero-styles">
+/* Homepage concept uses the same split-hero layout as interior pages. */
+section.hero.hero-screenshot{display:none!important}
+.drm-home-new-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:620px;background:#202945;color:#fff;overflow:hidden}
+.drm-home-new-hero *{box-sizing:border-box}
+.drm-home-new-hero__copy{position:relative;z-index:2;align-self:center;min-width:0;padding:clamp(65px,7vw,108px) clamp(24px,3vw,48px) clamp(65px,7vw,108px) max(32px,calc((100vw - 1170px)/2));text-align:left}
+.drm-home-new-hero h2{margin:0 0 22px;max-width:610px;color:#fff;font-size:clamp(44px,4.45vw,66px);line-height:1.1;letter-spacing:-.04em;font-weight:700}
+.drm-home-new-hero h2 .drm-banana-highlight{padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.drm-home-new-hero__copy>p{margin:0;max-width:540px;font-size:19px;line-height:1.58;color:#e8edf3}
+.drm-home-new-hero__actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:29px}
+.drm-home-new-hero__button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 30px;border:2px solid #FFC845;background:#FFC845;color:#202945!important;text-align:center;text-transform:uppercase;text-decoration:none;font-size:18px;font-weight:400;line-height:1.3;transition:background-color .2s,border-color .2s}
+.drm-home-new-hero__button:hover{background:#ffe096;border-color:#ffe096}
+.drm-home-new-hero__button:focus-visible{outline:3px solid #62B1BD;outline-offset:3px}
+.drm-home-new-hero__visual{position:relative;min-height:620px;overflow:hidden}
+.drm-home-new-hero__visual img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
+.drm-home-new-hero__visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#202945 0%,rgba(32,41,69,.38) 11%,transparent 24%),linear-gradient(0deg,rgba(32,41,69,.27),transparent 55%)}
+@media(max-width:760px){.drm-home-new-hero{grid-template-columns:1fr;min-height:0}.drm-home-new-hero__copy{padding:66px 20px 58px}.drm-home-new-hero h2{font-size:clamp(42px,8.5vw,60px)}.drm-home-new-hero__visual{min-height:310px}.drm-home-new-hero__visual::after{background:linear-gradient(180deg,#202945,rgba(32,41,69,.48) 17%,transparent 52%)}}
+@media(max-width:480px){.drm-home-new-hero__button{width:100%}}
+</style>
+</head><body class="drm-homepage"><a class="skip" href="#main">Skip to content</a><header aria-label="Denver Rescue Mission site header prototype" class="drm-live-header">
+<div class="drm-head-inner">
+<a aria-label="Denver Rescue Mission — home" class="drm-official-wordmark" href="index.html">
+<img alt="Denver Rescue Mission" class="drm-actual-logo" height="90" src="assets/DRM_logo.svg" width="101"/>
+</a>
+<button aria-controls="drm-shared-menu" aria-expanded="false" class="drm-nav-toggle" onclick="var p=document.getElementById('drm-shared-menu');var isOpen=p.classList.toggle('drm-open');this.setAttribute('aria-expanded',String(isOpen));" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg> Menu</button>
+<nav aria-label="Main navigation" class="drm-nav-panel" id="drm-shared-menu"><div class="drm-nav-panel-inner"><a href="what-we-do.html">What We Do</a><a href="https://denverrescuemission.org/who-we-are/">Who We Are</a><a href="https://denverrescuemission.org/get-involved/">Get Involved</a><a href="https://denverrescuemission.org/blog/">Stories &amp; News</a><a href="https://denverrescuemission.org/ways-to-give/">Ways to Give</a></div></nav><div aria-label="Utility menu" class="drm-head-actions"><a class="drm-head-action drm-donate" href="https://denverrescuemission.org/ways-to-give/">Donate Now</a><a class="drm-head-action" href="get-help.html">Get Help</a><a class="drm-head-action" href="https://denverrescuemission.org/volunteer/">Volunteer</a></div></div>
+</header><main id="main"><section class="hero hero-screenshot"><img alt="Denver Rescue Mission campaign banner: One open door changed everything for Vernon. Your gift can open that same door for someone else. Give Now." class="hero-screenshot-image" height="780" src="assets/2610_DRM_Rebranding_Hero_01.webp" width="1903"/></section>
+<section class="drm-home-new-hero" aria-labelledby="drm-home-new-hero-title">
+  <div class="drm-home-new-hero__copy">
+    <h2 id="drm-home-new-hero-title">One open door can <span class="drm-banana-highlight">change everything.</span></h2>
+    <p>Your generosity helps neighbors experiencing homelessness find immediate care, meaningful connection, and opportunities for a more stable future.</p>
+    <div class="drm-home-new-hero__actions">
+      <a class="drm-home-new-hero__button" href="https://my.denverrescuemission.org/denver-rescue-mission/checkout/drm-donate?campaign=325804&amp;utm_campaign=drm&amp;utm_source=web&amp;utm_term=waystogivenav">Give Now</a>
+    </div>
+  </div>
+  <div class="drm-home-new-hero__visual">
+    <img src="https://denverrescuemission.org/wp-content/uploads/2026/09/260921-DB-DRM-Cardboard-Testimony-Website-Hero-Image-Desktop-v2.webp" alt="Denver Rescue Mission cardboard testimony campaign hero photograph" loading="lazy" decoding="async">
+  </div>
+</section>
+<section aria-label="Denver Rescue Mission vision statement" class="drm-vision-statement">
+<div class="container drm-vision-inner">
+<p class="drm-vision-copy">Through the <strong><em>power of Christ</em></strong>, working to bring an <strong class="drm-vision-accent"><em>end to homelessness</em></strong> in Metro Denver and Northern Colorado, <strong class="drm-vision-accent"><em>one life at a time</em></strong>.</p>
+</div>
+</section>
+<section class="section" id="explore"><div class="container split"><div><div class="eyebrow">Our approach</div><h2>Homelessness is complex.<br/>Our response is connected.</h2><p class="lede">No single service can meet every need. Through prevention, dignity, recovery, readiness, and housing, Denver Rescue Mission works alongside people at different moments in their journey.</p><a class="btn" href="what-we-do.html">Explore What We Do</a></div><div><img alt="Denver Rescue Mission volunteers preparing and serving meals" src="https://denverrescuemission.org/wp-content/uploads/2026/05/2606_DRM_CLN_DSC4643.webp"/></div></div></section>
+<section class="section drm-story-section drm-stories-carousel" aria-labelledby="drm-story-carousel-heading">
+<div class="drm-story-mountain drm-story-mountain--top" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1000,50l-182.69,-45.286l-292.031,61.197l-190.875,-41.075l-143.748,28.794l-190.656,-23.63l0,70l1000,0l0,-50Z" style="opacity:0.4"></path><path d="M1000,57l-152.781,-22.589l-214.383,19.81l-159.318,-21.471l-177.44,25.875l-192.722,5.627l-103.356,-27.275l0,63.023l1000,0l0,-43Z"></path></svg></div>
+<div class="drm-stories-carousel__wrap">
+  <div class="drm-stories-carousel__top"><div><div class="eyebrow">LIVES BEHIND THE MISSION</div><h2 id="drm-story-carousel-heading">Every journey has a story.</h2><p class="drm-stories-carousel__intro">Meet neighbors whose journeys show what connection, opportunity and a new beginning can look like.</p></div><div class="drm-stories-carousel__controls" aria-label="Story carousel controls"><button type="button" class="drm-stories-carousel__arrow" data-story-dir="-1" aria-label="Previous stories">←</button><button type="button" class="drm-stories-carousel__arrow" data-story-dir="1" aria-label="Next stories">→</button></div></div>
+  <div class="drm-stories-carousel__viewport" role="region" aria-roledescription="carousel" aria-label="Stories of changed lives" tabindex="0">
+    <div class="drm-stories-carousel__track">
+<article class="drm-portrait-card" data-story-slug="dignity-restored" role="group" aria-label="Story 1 of 7: Dignity Restored"><a href="https://denverrescuemission.org/dignity-restored/" target="_blank" rel="noopener noreferrer" aria-label="Read Abel’s story: Dignity Restored"><div class="drm-portrait-card__photo"><img alt="Portrait photograph from Abel’s Denver Rescue Mission story" loading="lazy" decoding="async" width="600" height="760"><span class="drm-portrait-card__initial" aria-hidden="true">Abel</span></div><div class="drm-portrait-card__overlay"><span class="drm-portrait-card__person">Abel <span class="drm-portrait-card__date">October 2026</span></span><h3>Dignity Restored</h3><p>A new chapter through recovery, renewed confidence and restored dignity.</p><span class="drm-portrait-card__read">Read story <span aria-hidden="true">↗</span></span></div></a></article>
+<article class="drm-portrait-card" data-story-slug="the-hidden-reality-of-working-families" role="group" aria-label="Story 2 of 7: The Hidden Reality of Working Families"><a href="https://denverrescuemission.org/the-hidden-reality-of-working-families/" target="_blank" rel="noopener noreferrer" aria-label="Read Kat’s story: The Hidden Reality of Working Families"><div class="drm-portrait-card__photo"><img alt="Portrait photograph from Kat’s Denver Rescue Mission story" loading="lazy" decoding="async" width="600" height="760"><span class="drm-portrait-card__initial" aria-hidden="true">Kat</span></div><div class="drm-portrait-card__overlay"><span class="drm-portrait-card__person">Kat <span class="drm-portrait-card__date">August 2026</span></span><h3>The Hidden Reality of Working Families</h3><p>Finding stability while working hard to support her family.</p><span class="drm-portrait-card__read">Read story <span aria-hidden="true">↗</span></span></div></a></article>
+<article class="drm-portrait-card" data-story-slug="building-my-purpose" role="group" aria-label="Story 3 of 7: Building My Purpose"><a href="https://denverrescuemission.org/building-my-purpose/" target="_blank" rel="noopener noreferrer" aria-label="Read Cai’s story: Building My Purpose"><div class="drm-portrait-card__photo"><img alt="Portrait photograph from Cai’s Denver Rescue Mission story" loading="lazy" decoding="async" width="600" height="760"><span class="drm-portrait-card__initial" aria-hidden="true">Cai</span></div><div class="drm-portrait-card__overlay"><span class="drm-portrait-card__person">Cai <span class="drm-portrait-card__date">July 2026</span></span><h3>Building My Purpose</h3><p>Rebuilding a life and finding purpose one step at a time.</p><span class="drm-portrait-card__read">Read story <span aria-hidden="true">↗</span></span></div></a></article>
+<article class="drm-portrait-card" data-story-slug="no-longer-invisible" role="group" aria-label="Story 4 of 7: No Longer Invisible"><a href="https://denverrescuemission.org/no-longer-invisible/" target="_blank" rel="noopener noreferrer" aria-label="Read Mira’s story: No Longer Invisible"><div class="drm-portrait-card__photo"><img alt="Portrait photograph from Mira’s Denver Rescue Mission story" loading="lazy" decoding="async" width="600" height="760"><span class="drm-portrait-card__initial" aria-hidden="true">Mira</span></div><div class="drm-portrait-card__overlay"><span class="drm-portrait-card__person">Mira <span class="drm-portrait-card__date">June 2026</span></span><h3>No Longer Invisible</h3><p>Finding connection, support and a place to call home.</p><span class="drm-portrait-card__read">Read story <span aria-hidden="true">↗</span></span></div></a></article>
+<article class="drm-portrait-card" data-story-slug="a-mothers-motivation" role="group" aria-label="Story 5 of 7: A Mother's Motivation"><a href="https://denverrescuemission.org/a-mothers-motivation/" target="_blank" rel="noopener noreferrer" aria-label="Read Keshia’s story: A Mother's Motivation"><div class="drm-portrait-card__photo"><img alt="Portrait photograph from Keshia’s Denver Rescue Mission story" loading="lazy" decoding="async" width="600" height="760"><span class="drm-portrait-card__initial" aria-hidden="true">Keshia</span></div><div class="drm-portrait-card__overlay"><span class="drm-portrait-card__person">Keshia <span class="drm-portrait-card__date">April 2026</span></span><h3>A Mother's Motivation</h3><p>Finding safety and support for her children at The Crossing.</p><span class="drm-portrait-card__read">Read story <span aria-hidden="true">↗</span></span></div></a></article>
+<article class="drm-portrait-card" data-story-slug="a-season-of-peace" role="group" aria-label="Story 6 of 7: A Season of Peace"><a href="https://denverrescuemission.org/a-season-of-peace/" target="_blank" rel="noopener noreferrer" aria-label="Read LaDasmine’s story: A Season of Peace"><div class="drm-portrait-card__photo"><img alt="Portrait photograph from LaDasmine’s Denver Rescue Mission story" loading="lazy" decoding="async" width="600" height="760"><span class="drm-portrait-card__initial" aria-hidden="true">LaDasmine</span></div><div class="drm-portrait-card__overlay"><span class="drm-portrait-card__person">LaDasmine <span class="drm-portrait-card__date">December 2025</span></span><h3>A Season of Peace</h3><p>A father's journey toward stability and a place his family can call home.</p><span class="drm-portrait-card__read">Read story <span aria-hidden="true">↗</span></span></div></a></article>
+<article class="drm-portrait-card" data-story-slug="home-for-good" role="group" aria-label="Story 7 of 7: Home For Good"><a href="https://denverrescuemission.org/home-for-good/" target="_blank" rel="noopener noreferrer" aria-label="Read Charlie’s story: Home For Good"><div class="drm-portrait-card__photo"><img alt="Portrait photograph from Charlie’s Denver Rescue Mission story" loading="lazy" decoding="async" width="600" height="760"><span class="drm-portrait-card__initial" aria-hidden="true">Charlie</span></div><div class="drm-portrait-card__overlay"><span class="drm-portrait-card__person">Charlie <span class="drm-portrait-card__date">October 2025</span></span><h3>Home For Good</h3><p>From addiction and homelessness to lasting stability and a home of his own.</p><span class="drm-portrait-card__read">Read story <span aria-hidden="true">↗</span></span></div></a></article>
+    </div>
+  </div>
+  <div class="drm-stories-carousel__bottom"><a href="https://denverrescuemission.org/category/stories-of-changed-lives/" class="drm-stories-carousel__all">More stories of changed lives <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="drm-story-mountain drm-story-mountain--bottom" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1000,50l-182.69,-45.286l-292.031,61.197l-190.875,-41.075l-143.748,28.794l-190.656,-23.63l0,70l1000,0l0,-50Z" style="opacity:0.4"></path><path d="M1000,57l-152.781,-22.589l-214.383,19.81l-159.318,-21.471l-177.44,25.875l-192.722,5.627l-103.356,-27.275l0,63.023l1000,0l0,-43Z"></path></svg></div>
+</section><section id="strategy-stories-concept" class="ss-section" aria-labelledby="ss-heading"><div class="ss-container"><div class="ss-heading"><div><span class="ss-eyebrow">Different needs. One connected response.</span><h2 id="ss-heading">Behind every challenge is a human story.</h2></div></div><div class="ss-layout"><article class="ss-feature"><div class="ss-feature-media"><img src="https://denverrescuemission.org/wp-content/uploads/2026/07/Baker-Family_Prevention_DSC4167-copy-1.webp" alt="A family featured in Denver Rescue Mission's Prevention coverage" width="1280" height="900" loading="lazy"></div><div class="ss-feature-copy"><div class="ss-feature-identity"><span class="ss-strategy-icon"><img src="assets/core-strategy-icons/2611_DRM_5-Strategies_white_0004_Vector-Smart-Object.png" alt="" width="88" height="88" loading="lazy"></span><div><h3 class="ss-strategy-title">Prevention</h3></div></div><h4 class="ss-story-title">A moment of support can change what happens next.</h4><p>A sudden expense can put a family’s housing at risk. Early support can help them stay home and focus on what comes next.</p><a class="ss-cta" href="strategies/prevention.html">Explore Prevention <span aria-hidden="true">↗</span></a></div></article><div class="ss-cards"><article class="ss-card"><div class="ss-card-media"><img src="https://denverrescuemission.org/wp-content/uploads/2025/06/how-we-help-15.webp" alt="A guest enjoying a meal at Denver Rescue Mission" width="900" height="700" loading="lazy"></div><div class="ss-card-copy"><div class="ss-card-identity"><span class="ss-strategy-icon"><img src="assets/core-strategy-icons/2611_DRM_5-Strategies_white_0003_Vector-Smart-Object.png" alt="" width="72" height="72" loading="lazy"></span><div><h3 class="ss-strategy-title">Dignity</h3></div></div><h4 class="ss-story-title">Being seen can be the beginning.</h4><p>Sometimes the first meaningful step is being welcomed, listened to and treated with respect.</p><a href="strategies/dignity.html" aria-label="Explore Dignity strategy">Explore Dignity <span aria-hidden="true">↗</span></a></div></article><article class="ss-card"><div class="ss-card-media"><img src="https://denverrescuemission.org/wp-content/uploads/2026/08/2609_DRM_CLN_Vince_CD_0110.webp" alt="New Life Program graduate Vince at Denver Rescue Mission" width="900" height="700" loading="lazy"></div><div class="ss-card-copy"><div class="ss-card-identity"><span class="ss-strategy-icon"><img src="assets/core-strategy-icons/2611_DRM_5-Strategies_white_0002_Vector-Smart-Object.png" alt="" width="72" height="72" loading="lazy"></span><div><h3 class="ss-strategy-title">Recovery</h3></div></div><h4 class="ss-story-title">Change often begins with connection.</h4><p>With relationships and support, neighbors can begin rebuilding at a pace that respects their individual journey.</p><a href="strategies/recovery.html" aria-label="Explore Recovery strategy">Explore Recovery <span aria-hidden="true">↗</span></a></div></article><article class="ss-card"><div class="ss-card-media"><img class="ss-readiness-photo" src="https://denverrescuemission.org/wp-content/uploads/2024/10/2410_James_The-Crossing_CD_0195_Edit.webp" alt="One-on-one support conversation at Denver Rescue Mission" width="900" height="700" loading="lazy"></div><div class="ss-card-copy"><div class="ss-card-identity"><span class="ss-strategy-icon"><img src="assets/core-strategy-icons/2611_DRM_5-Strategies_white_0001_Vector-Smart-Object.png" alt="" width="72" height="72" loading="lazy"></span><div><h3 class="ss-strategy-title">Readiness</h3></div></div><h4 class="ss-story-title">The next chapter takes preparation.</h4><p>Practical skills, confidence and ongoing encouragement can help open the door to new opportunities.</p><a href="strategies/readiness.html" aria-label="Explore Readiness strategy">Explore Readiness <span aria-hidden="true">↗</span></a></div></article><article class="ss-card"><div class="ss-card-media"><img class="ss-housing-photo" src="https://denverrescuemission.org/wp-content/uploads/2026/07/2608_DRM_CLN_DSC7462_Edit.webp" alt="Kat photographed for her Denver Rescue Mission story about family housing" width="900" height="700" loading="lazy"></div><div class="ss-card-copy"><div class="ss-card-identity"><span class="ss-strategy-icon"><img src="assets/core-strategy-icons/2611_DRM_5-Strategies_white_0000_Vector-Smart-Object.png" alt="" width="72" height="72" loading="lazy"></span><div><h3 class="ss-strategy-title">Housing</h3></div></div><h4 class="ss-story-title">A stable place to build from.</h4><p>Finding and maintaining a place to call home often takes more than one step—and a network of support.</p><a href="strategies/housing.html" aria-label="Explore Housing strategy">Explore Housing <span aria-hidden="true">↗</span></a></div></article></div></div></div></section><section aria-labelledby="drm-involved-title" class="drm-involved" id="get-involved">
+<div class="container">
+<div class="drm-involved-header">
+<div class="eyebrow">Get Involved</div>
+<h2 id="drm-involved-title">There’s a place for you in this work.</h2>
+<p>Share your time, make a lasting commitment, or give essentials that help neighbors take their next steps.</p>
+</div>
+<div class="drm-involved-grid">
+<article class="drm-involved-card">
+<img alt="Denver Rescue Mission volunteers preparing food together in the kitchen" height="640" loading="lazy" src="https://denverrescuemission.org/wp-content/uploads/2024/08/volunteer-60.webp" width="960"/>
+<div class="drm-involved-body">
+<h3>Volunteering</h3>
+<p>Use your time and talents to serve alongside the Mission—from helping with practical needs to building meaningful connections.</p>
+<a class="btn blue" href="https://denverrescuemission.org/volunteer/">Explore Volunteering</a>
+</div>
+</article>
+<article class="drm-involved-card">
+<img alt="Young participant displaying artwork at Denver Rescue Mission" height="640" loading="lazy" src="https://denverrescuemission.org/wp-content/uploads/2026/07/20250730_db_denver-rescue-mission_2289-copy.webp" width="960"/>
+<div class="drm-involved-body">
+<h3>Giving Monthly</h3>
+<p>Join Pathways of Hope and provide dependable support for people working toward recovery, stability, and a new beginning.</p>
+<a class="btn blue" href="https://denverrescuemission.org/ways-to-give/give-monthly/">Explore Monthly Giving</a>
+</div>
+</article>
+<article class="drm-involved-card">
+<img alt="Donor dropping off essential items at Denver Rescue Mission Ministry Outreach Center" height="640" loading="lazy" src="https://denverrescuemission.org/wp-content/uploads/2023/10/2310_MOC_5330_Edit.webp" width="960"/>
+<div class="drm-involved-body">
+<h3>Donating Items or Clothing</h3>
+<p>Give clothing, household essentials, and other needed items to help neighbors meet everyday needs and move toward stability.</p>
+<a class="btn blue" href="https://denverrescuemission.org/ways-to-give/give-items/">See What to Donate</a>
+</div>
+</article>
+</div>
+</div>
+</section><section class="band drm-need-help" style="background:#FCE9C1"><div class="container band-grid"><h2>Need help?<br/>You're in the right place.</h2><div><p>Whether you need shelter, a meal, or other essential support, we're here to help you find your next step.</p><a class="btn" href="get-help.html">Get Help</a></div></div></section><section class="section navy subscription-section" id="subscribe"><div class="container subscribe-layout">
+<div class="subscribe-copy">
+<div class="eyebrow">NEWS &amp; STORIES</div>
+<h2>Stay connected.</h2>
+<p>Together, we can end homelessness, one life at a time. Sign up for emails from Denver Rescue Mission to receive our newsletter, stories of changed lives, and updates from across our community.</p>
+</div>
+<div class="subscribe-action">
+<form aria-label="Email newsletter signup" class="subscribe-form" onsubmit="event.preventDefault(); document.getElementById('subscribe-demo-note').hidden=false;">
+<div class="subscribe-fields">
+<div class="subscribe-field"><label for="newsletter-first-name">First Name</label><input autocomplete="given-name" id="newsletter-first-name" name="first_name" placeholder="First Name" required="" type="text"/></div>
+<div class="subscribe-field"><label for="newsletter-last-name">Last Name</label><input autocomplete="family-name" id="newsletter-last-name" name="last_name" placeholder="Last Name" required="" type="text"/></div>
+<div class="subscribe-field"><label for="newsletter-email">Email</label><input autocomplete="email" id="newsletter-email" name="email" placeholder="Email" required="" type="email"/></div>
+</div>
+<button class="btn blue subscribe-submit" type="submit">Subscribe</button>
+<p class="subscribe-note" hidden="" id="subscribe-demo-note">This is a design preview. Connect the form to your email subscription platform before publishing.</p>
+</form>
+</div>
+</div></section></main><footer id="drm-reference-footer" style="background:#fff;width:100%;margin:0;padding:0;overflow:hidden;line-height:0;"><img alt="Reference image of Denver Rescue Mission website footer with navigation links, social media icons, charity accreditation badges, contact information, and legal links" src="assets/2610_DRM_Rebranding_Footer_01_webp.webp" style="display:block;width:100%;height:auto;max-width:1904px;margin:0 auto;"/></footer><script id="drm-placeholder-fallback-v5">
+(function(){
+  function makeSvg(w,h,label){
+    var text=String(label||'IMAGE PLACEHOLDER').replace(/[<>&"']/g,'').slice(0,58);
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="100%" height="100%" fill="#666666"/><text x="50%" y="50%" font-size="'+Math.min(38,Math.max(18,Math.round(w/28)))+'" font-family="Arial,sans-serif" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">'+text+'</text></svg>';
+    return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+  }
+  function placeholderInfo(url){
+    var match=String(url||'').match(/placehold\.co\/(\d+)x(\d+)\/666666\/FFFFFF(?:\.png)?\?text=([^&"'\s)]+)/i);
+    if(!match)return null;
+    return {width:Math.min(2400,Number(match[1])),height:Math.min(1800,Number(match[2])),label:decodeURIComponent(match[3].replace(/\+/g,' '))};
+  }
+  document.querySelectorAll('img[src*="placehold.co/"]').forEach(function(img){
+    var info=placeholderInfo(img.getAttribute('src'));
+    if(!info)return;
+    img.addEventListener('error',function(){if(!this.dataset.drmFallback){this.dataset.drmFallback='1';this.src=makeSvg(info.width,info.height,info.label);}});
+    if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));
+  });
+  // CSS and scripted image placeholders, including the dynamic strategy panels.
+  // Keep fallback only when a remote image fails rather than replacing working images.
+  var urls=[];
+  Array.prototype.forEach.call(document.styleSheets,function(sheet){
+    try{Array.prototype.forEach.call(sheet.cssRules||[],function(rule){
+      var css=rule.cssText||''; var found=css.match(/https:\/\/placehold\.co\/[^\s\)"']+/g)||[];
+      found.forEach(function(url){if(urls.indexOf(url)<0)urls.push(url);});
+    });}catch(e){}
+  });
+  urls.forEach(function(url){
+    var info=placeholderInfo(url);if(!info)return;
+    var image=new Image();
+    image.onerror=function(){
+      var override=document.createElement('style');
+      override.textContent='';
+      Array.prototype.forEach.call(document.querySelectorAll('*'),function(el){
+        if(el.tagName==='IMG')return;
+        var inline=el.getAttribute('style')||'';
+        if(inline.indexOf(url)!==-1)el.style.backgroundImage='url("'+makeSvg(info.width,info.height,info.label)+'")';
+      });
+      // Stylesheet backgrounds will remain visibly gray even without the remote image.
+    };
+    image.src=url;
+  });
+})();
+</script><script id="drm-stories-carousel-js">
+(function(){
+"use strict";
+const root=document.querySelector(".drm-stories-carousel");
+if(!root)return;
+const viewport=root.querySelector(".drm-stories-carousel__viewport");
+const cards=[...root.querySelectorAll(".drm-portrait-card")];
+const prev=root.querySelector('[data-story-dir="-1"]'),next=root.querySelector('[data-story-dir="1"]');
+function gap(){return parseFloat(getComputedStyle(root.querySelector(".drm-stories-carousel__track")).gap)||20}
+function step(){return cards[0]?.getBoundingClientRect().width+gap()||300}
+function update(){
+ const max=viewport.scrollWidth-viewport.clientWidth;
+ prev.disabled=viewport.scrollLeft<5;
+ next.disabled=viewport.scrollLeft>=max-5;
+}
+for(const btn of [prev,next])btn.addEventListener("click",()=>viewport.scrollBy({left:Number(btn.dataset.storyDir)*step(),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));
+viewport.addEventListener("scroll",update,{passive:true});
+window.addEventListener("resize",update);
+viewport.addEventListener("keydown",event=>{
+ if(event.key!=="ArrowRight"&&event.key!=="ArrowLeft")return;
+ event.preventDefault();
+ viewport.scrollBy({left:(event.key==="ArrowRight"?1:-1)*step(),behavior:"smooth"});
+});
+update();
+/* Retrieve the published WordPress featured photographs; no synthetic participant portraits.
+   If the public API cannot supply an image, retain the branded image fallback. */
+Promise.all(cards.map(async card=>{
+ const slug=card.dataset.storySlug;
+ const image=card.querySelector(".drm-portrait-card__photo img");
+ try{
+   const url="https://denverrescuemission.org/wp-json/wp/v2/posts?slug="+encodeURIComponent(slug)+"&_embed";
+   const response=await fetch(url,{mode:"cors"});
+   if(!response.ok)throw new Error("Story not found");
+   const posts=await response.json();
+   const post=posts&&posts[0];
+   if(!post)throw new Error("Story missing");
+   const media=post._embedded&&post._embedded["wp:featuredmedia"];
+   let source=media&&media[0]&&(media[0].media_details?.sizes?.large?.source_url||media[0].source_url);
+   if(!source&&post.featured_media){
+     const m=await fetch("https://denverrescuemission.org/wp-json/wp/v2/media/"+post.featured_media,{mode:"cors"});
+     if(m.ok){const data=await m.json();source=data.media_details?.sizes?.large?.source_url||data.source_url}
+   }
+   if(!source)throw new Error("No feature image");
+   image.addEventListener("load",()=>{image.classList.add("is-loaded");card.querySelector(".drm-portrait-card__initial")?.remove()},{once:true});
+   image.src=source;
+ }catch(err){card.classList.add("drm-portrait-card--fallback")}
+})).catch(()=>{});
+})();
+</script><script src="assets/navigation.js" defer></script></body></html>
