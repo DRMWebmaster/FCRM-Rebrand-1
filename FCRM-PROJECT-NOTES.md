@@ -100,3 +100,8 @@ Thursday text, Friday images, Saturday page-level QA and Sunday final QA are all
 - Use FCRM imagery and logo; only the approved source footer screenshot is deliberately retained. Source image/asset gaps should be flagged explicitly.
 - Do not modify Denver repo or either live WordPress site. Work on FCRM main only. Do not initiate live transactions.
 - Monday handoff: verified demo URL or exact publication blocker, actual commit references, page coverage, flags and QA outcomes.
+
+
+## Thursday Dec 24 text localization
+
+See `FCRM-TEXT-LOCALIZATION.md` for page-by-page source/status mapping and remaining blockers. Shared DOM localization layer and two additional navigation pages committed; static HTML and full visual/line-by-line verification remain pending. The image phase has not begun.
