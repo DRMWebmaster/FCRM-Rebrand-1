@@ -80,3 +80,8 @@ Status key: **Draft** = page-aware localization or shared text/link cleanup; ver
 | `who-we-are/locations.html` | https://fortcollinsrescuemission.org/who-we-are/locations/ | Draft |
 | `who-we-are/mission-vision.html` | https://fortcollinsrescuemission.org/who-we-are/our-mission/ | Draft |
 | `who-we-are.html` | https://fortcollinsrescuemission.org/who-we-are/our-mission/ | Draft |
+
+
+### Follow-up — cache-safe page references
+
+Initial localization commit `a771d962469acc6b55abf7476d31d2096168de9b` verified on main (116 blobs; Pages workflow succeeded, run 51615097670). Browser confirmed new HRC page published but cached original shared JS was still serving Denver navigation. Versioned script URL in 52+ page templates; statically replaced copied checkout link URLs and relevant document titles/metadata, corrected story labels/dates and local CTA mapping. The local JS syntax check passed again. Full page text remains runtime-based, not static; the visible page revision requires a fresh browser verification. All file blob SHA checks passed. No binary photo changed.
