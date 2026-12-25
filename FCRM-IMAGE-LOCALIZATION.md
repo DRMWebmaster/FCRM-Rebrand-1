@@ -461,3 +461,9 @@ Each prior URL below is historical audit material, not a live dependency. “Rev
 | who-we-are/mission-vision.html | ../assets/mission-vision-hero.webp | mission-hero | No |
 | who-we-are/mission-vision.html | ../assets/mission-vision-hero.webp | mission-hero | No |
 | who-we-are.html | assets/mission-vision-hero.webp | mission-hero | No |
+
+## Verified image commit and follow-up image review
+
+- Main commit `79bfcd04d546f97723c9c14fc951b46994da8ecf`, tree `f810d0c5d8e60727e85787870f5d9a8612d2446d`, successfully uploaded to the FCRM repository on Dec 25. Re-read main and recursively verified **all 135 uploaded blob SHAs matched**, 194 total blobs, footer hash unchanged. The GitHub Pages workflow (run 51810146105) was queued at the time of verification; last completed Pages build was the Thursday commit.
+- Visually inspected the contact sheet of source images after the commit. Refined Get Help photos in a follow-up: meals now uses the local meal photo; essentials uses the local donation-sorting photo instead of an emergency caution icon; stable housing uses a local case-management photo instead of the new HRC building; recovery uses the image from the local Get Help New Life Program section. These are contextual and flagged, not claims about service access or a specific individual. The source inventory above includes all four replacement assets.
+- No claims of full responsive or content QA; this is still Friday image work. Browser/Pages confirmation remains separate from verified Git commit.
