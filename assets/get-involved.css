@@ -92,7 +92,7 @@ body{margin:0;background:#fff;color:var(--gi-ink);font-family:Arial,Helvetica,sa
 .gi-page .drm-stories-carousel :is(h2,p){color:#fff!important}
 .gi-page .drm-stories-carousel .eyebrow{color:#FFC845!important;font-size:15px;letter-spacing:.11em;font-weight:400!important;text-transform:uppercase}
 .gi-page .drm-stories-carousel__intro{color:#fff!important}
-.gi-page .drm-story-section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(32,41,69,.6),rgba(32,41,69,.6)),url("https://denverrescuemission.org/wp-content/uploads/2025/12/2512_DRM_Home_Impact-Stats_bg_03.webp");background-size:cover;background-position:50% 80%;background-repeat:no-repeat;opacity:1}
+.gi-page .drm-story-section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(32,41,69,.6),rgba(32,41,69,.6)),url("../assets/fcrm-images/impact-hero.webp");background-size:cover;background-position:50% 80%;background-repeat:no-repeat;opacity:1}
 .gi-page .drm-story-mountain{position:absolute;left:0;width:100%;height:55px;pointer-events:none;z-index:2;color:#F3F1EF;overflow:hidden;line-height:0}
 .gi-page .drm-story-mountain svg{display:block;width:100%;height:100%;fill:currentColor}
 .gi-page .drm-story-mountain--top{top:0;transform:rotate(180deg);color:#F3F1EF}
