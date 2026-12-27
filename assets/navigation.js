@@ -262,10 +262,8 @@ case "what-we-do/impact.html":
  safeSection(".ip-story","Support for housing stability",["Prevention assistance and housing-focused support help neighbors move toward stability."],"AI-generated placeholder / decision — a local prevention story and specific impact figures have not been verified.");
  flag(main,"Latest local impact page is labeled 2025; no 2026 FCRM figures verified.");break;
 case "what-we-do/homelessness-in-northern-colorado.html":
- block("The faces and families behind homelessness.",["Northern Colorado faces complex housing challenges. The following figures are those displayed on the current Fort Collins Rescue Mission homelessness page."]);
- statCards(".stat-section .stat",[["960","People experiencing homelessness"],["23%","Experience chronic homelessness"],["412","Average days homeless at a time"],["75%","Experiencing homelessness for the first time"]]);
- qa("p",main).filter(e=>/Point-in-Time Count|January 2026/i.test(e.textContent)).forEach(e=>set(e,"The local page reports that more than 30% of people experiencing homelessness are unsheltered."));
- flag(q(".stat-section"),"The local page does not identify the PIT survey year. Verify the latest Northern Colorado PIT report before publication.","https://www.nocococ.org/data-reports");break;
+ // The dated PIT cards and source note live in HTML so JS and no-JS agree.
+ break;
 case "get-involved/volunteer.html":{
  block("Make a difference with your time.",["Serve alongside Fort Collins Rescue Mission through meal service, spiritual support, education and job skills, administration and other available roles."]);
  block("Your service changes lives.",["Volunteers help prepare and serve meals and build supportive relationships. The live site lists new Homeless Resolution Center opportunities. Visit the official site for current availability."]);qa("p",main).filter(e=>/young person|sort donations/i.test(e.textContent)).forEach(e=>set(e,"Volunteers provide meal service and other support in our community. Check current local roles."));block("There's more than one way to serve.",["Explore the local volunteer opportunities below. The official volunteer page currently reports a technical sign-up issue; contact Volunteer Services through that page."]);
@@ -367,7 +365,9 @@ if(page!=="website-design-standards.html"){
 }
 /* Saturday Dec 26 QA corrections. Values verified against the FCRM public site;
    source-linked summaries supplement previously withheld modules. */
-const monthlyJoin=live+"ways-to-give/give-monthly/?showform=true&checkout=fcrm-join-poh&campaignid=325814&utm_campaign=FCNETMCCPOL&utm_source=fcrm&utm_medium=web&utm_content=POHJoin1";
+// Campaign registry confirms 188363 through Dec 31, 2026; 592769 begins Jan 1, 2027.
+const monthlyJoin=(placement="POHJoin1")=>live+"ways-to-give/give-monthly/?showform=true&checkout=fcrm-join-poh&campaignid=188363&utm_campaign=FCNETMCCPOL&utm_source=fcrm&utm_medium=web&utm_content="+encodeURIComponent(placement);
+const monthlyPlacement=a=>a.dataset.pohPlacement||(a.closest(".poh-join")?"POHJoin2":a.closest(".poh-impact__action")?"POHJoin3":"POHJoin1");
 const member=live+"ways-to-give/give-monthly/poh-member-resources/";
 const contact=live+"who-we-are/contact-us/";
 const help=live+"get-help/";
@@ -435,7 +435,7 @@ case "get-involved/volunteer.html":{
  break;}
 case "ways-to-give/monthly-giving.html":{
  const c=q(".poh-contact__copy");if(c){copy(c,["For assistance with monthly giving, donor account access or changing your gift, use the official Pathways of Hope member resources page. Please never submit banking or card information through a general contact form."]);qa("a",c).forEach(a=>{a.href=member;set(a,"Manage monthly giving");});}
- for(const a of qa("a",main)){if(/join (?:pathways of hope|now)|give monthly|start (?:a|your) monthly gift|become a monthly donor/i.test(a.textContent.trim()))a.href=monthlyJoin;}
+ for(const a of qa("a",main)){if(/join (?:pathways of hope|now)|give monthly|start (?:a|your) monthly gift|become a monthly donor/i.test(a.textContent.trim()))a.href=monthlyJoin(monthlyPlacement(a));}
  break;}
 case "who-we-are/contact.html":{
  const grid=q(".ct-index-grid");if(grid){const cards=[["Monetary Donations","Questions, receipts, or account assistance.",contact+"#monetarydonation"],["Giving Items","Accepted items and drop-off details.",localPage("ways-to-give/donate-items.html")],["Pathways of Hope Monthly Donors","Manage your recurring gifts using official donor resources.",member],["Donor Account and Mail Information","Receipts and mailing preferences.",contact+"#receipts"],["Volunteers and Internships","Current roles and signup information.",localPage("get-involved/volunteer.html")],["General Information","Use the official contact page for inquiries.",contact],["Drives and Events","Find current events and ways to donate goods.",localPage("get-involved/events.html")],["I’m Homeless and Need Help","Temporary shelter and service information.",localPage("get-help.html")],["How Can I Help?","Volunteer, donate or explore careers.",localPage("get-involved.html")]];
@@ -486,13 +486,13 @@ case "programs/prevention.html":
 if(page==="index.html"){
  const h=heading("Behind every challenge is a human story.");if(h)flag(h.parentElement,"AI-generated draft — the five shared strategy descriptions are proposed copy based on local services, not verbatim current FCRM website text.",live+"what-we-do/how-we-help/");
 }
-if(page==="what-we-do/homelessness-in-northern-colorado.html"){const h=heading("The faces and families behind homelessness.");if(h)flag(h.parentElement,"Source is the current FCRM homelessness page; the displayed 960 / 23% / 412 / 75% figures lack a survey date. Do not describe them as the latest PIT count without confirmation.",source);}
+
 for(const a of qa("a[href]")){
  const href=a.getAttribute("href")||"",label=norm(a.textContent);
  if(/homelessness-in-denver\.html/i.test(href))a.href=localPage("what-we-do/homelessness-in-northern-colorado.html");
  if(/^sms:/i.test(href)){a.href=source;flag(a.parentElement,"Copied SMS contact is not verified for FCRM; use the official local page.",source);}
  if(/giftwise\.com|\bdrm-(?:donate|digigen|join|poh)|checkout\/drm-/i.test(href)){a.href=source;flag(a.parentElement,"Copied provider destination not verified for FCRM; replaced with official local information.",source);}
- if(/\bjoin (?:pathways of hope|now)\b|\bbecome a monthly donor\b/i.test(label)&&!/volunteer|career|change maker|young professionals/i.test(label+" "+href)&&(page==="ways-to-give/monthly-giving.html"||page==="ways-to-give.html"))a.href=monthlyJoin;
+ if(/\bjoin (?:pathways of hope|now)\b|\bbecome a monthly donor\b/i.test(label)&&!/volunteer|career|change maker|young professionals/i.test(label+" "+href)&&(page==="ways-to-give/monthly-giving.html"||page==="ways-to-give.html"))a.href=monthlyJoin(monthlyPlacement(a));
 }
 
 }
