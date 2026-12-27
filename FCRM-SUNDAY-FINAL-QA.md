@@ -77,3 +77,7 @@ Shared checks on each route: rendered desktop, no horizontal overflow, completed
 | `who-we-are.html` | https://fortcollinsrescuemission.org/who-we-are/our-mission/ | 2 | 7 | Desktop regression passed; prior content/image flags retained. |
 | `who-we-are/development-team.html` | https://fortcollinsrescuemission.org/who-we-are/leadership/ | 3 | 7 | Desktop regression passed; prior content/image flags retained. |
 | `who-we-are/faqs-and-facts.html` | https://fortcollinsrescuemission.org/who-we-are/faqs-and-facts/ | 3 | 7 | Desktop regression passed; prior content/image flags retained. |
+
+## Final repository checkpoint
+
+Verified `e7c41a7ea151f1c1b9a1d43cdbc3a12d99df2684` as main with 199 blobs and all 3 final follow-up paths matching; reference footer blob unchanged. Additional metadata audit found three old city references in meta descriptions (mission/vision, careers, shelter/daytime services); localized them, preserving visible layouts. Repeated static link/image/JS audits passed. The approved screenshot remains intentionally unchanged. Final commit and deployment are reported in the handoff.
