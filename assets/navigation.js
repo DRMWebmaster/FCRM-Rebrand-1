@@ -498,3 +498,86 @@ for(const a of qa("a[href]")){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();
 })();
+
+/* FCRM reviewer controls. Resolution is per browser and never edits the source note. */
+(function(){
+"use strict";
+const script=document.currentScript;
+if(!script)return;
+const base=new URL("../",script.src);
+const path=location.pathname.startsWith(base.pathname)?location.pathname.slice(base.pathname.length):location.pathname;
+const page=path.replace(/\/$/,"")||"index.html";
+const prefix="fcrm-demo-review:v1:"+base.pathname+":"+page+":";
+const active=new Map();
+const occurrence=new Map();
+const clean=s=>(s||"").replace(/\s+/g," ").trim();
+function init(){
+ const notes=[...document.querySelectorAll(".fcrm-review-warning")];
+ if(!notes.length)return;
+ const style=document.createElement("style");
+ style.textContent=`
+ .fcrm-review-warning .fcrm-review-details[hidden],.fcrm-review-warning .fcrm-review-status[hidden]{display:none!important}
+ .fcrm-review-warning .fcrm-review-details a{text-decoration:underline;color:inherit}
+ .fcrm-review-warning .fcrm-review-action{display:inline-flex;align-items:center;justify-content:center;max-width:100%;margin:8px 0 0;padding:6px 12px;min-height:36px;border:1px solid currentColor;border-radius:4px;background:#fff;color:#862633;font:inherit;font-size:13px;font-weight:700;line-height:1.35;white-space:normal;text-align:center;cursor:pointer}
+ .fcrm-review-warning .fcrm-review-action:hover{background:#fce2e2}
+ .fcrm-review-warning .fcrm-review-action:focus-visible{outline:3px solid #202945;outline-offset:3px}
+ .fcrm-review-warning[data-fcrm-resolved="true"]{background:#edf7f0!important;color:#1d5b3a!important;border:1px solid #9fc9ac!important;padding:6px 10px!important;min-height:0!important}
+ .fcrm-review-warning[data-fcrm-resolved="true"] .fcrm-review-action{margin:0 0 0 12px;color:#1d5b3a;min-height:32px}
+ .fcrm-review-warning[data-fcrm-resolved="true"] .fcrm-review-action:hover{background:#dceee2}
+ `;
+ document.head.append(style);
+ for(const note of notes){
+  if(note.dataset.fcrmReviewReady)continue;
+  // Keep identical notes on the same page separately addressable. Changing the
+  // message or official source starts a new review instead of silently approving it.
+  const text=clean(note.textContent);
+  const source=[...note.querySelectorAll("a[href]")].map(a=>a.href).join("|");
+  const locationContext=note.parentElement?.closest("section,article,figure,[id]")?.id||"";
+  const signature=JSON.stringify([text,source,locationContext]);
+  const num=(occurrence.get(signature)||0)+1;
+  occurrence.set(signature,num);
+  const key=prefix+signature+":"+num;
+  const details=document.createElement("div");
+  details.className="fcrm-review-details";
+  const detailId="fcrm-review-details-"+(active.size+1);
+  details.id=detailId;
+  while(note.firstChild)details.append(note.firstChild);
+  const status=document.createElement("span");
+  status.className="fcrm-review-status";
+  status.setAttribute("role","status");
+  status.textContent="✓ Resolved";
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="fcrm-review-action";
+  button.setAttribute("aria-controls",detailId);
+  note.append(details,status,button);
+  note.dataset.fcrmReviewReady="true";
+  let resolved=false;
+  try{resolved=localStorage.getItem(key)==="1";}catch(e){}
+  function render(value){
+   resolved=value;
+   note.dataset.fcrmResolved=String(value);
+   details.hidden=value;
+   status.hidden=!value;
+   button.textContent=value?"Reopen note":"Resolve note";
+   button.setAttribute("aria-expanded",String(!value));
+   button.setAttribute("aria-label",(value?"Reopen review note: ":"Resolve review note: ")+text);
+  }
+  button.addEventListener("click",event=>{
+   event.preventDefault();
+   event.stopPropagation();
+   const next=!resolved;
+   try{if(next)localStorage.setItem(key,"1");else localStorage.removeItem(key);}
+   catch(e){status.textContent="✓ Resolved for this visit";}
+   render(next);
+  });
+  active.set(key,render);
+  render(resolved);
+ }
+}
+window.addEventListener("storage",event=>{
+ if(event.key===null){for(const render of active.values())render(false);}
+ else if(active.has(event.key))active.get(event.key)(event.newValue==="1");
+});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
